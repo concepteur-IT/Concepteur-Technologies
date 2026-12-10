@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "@/styles/redesign.css";
 import Footer from "@/components/layout-components/Footer";
 import Navbar from "@/components/layout-components/Navbar";
-import NavigationLoader from "@/components/layout-components/NavigationLoader";
 import GoogleAnalytics from "@/components/layout-components/GoogleAnalytics";
 import CookieConsent from "@/components/layout-components/CookieConsent";
 import ChatBot from "@/components/ui-components/ChatBot";
 import localFont from "next/font/local";
 import SmoothScroll from "@/components/smoothScroll";
+import ChromeSwitch from "@/components/redesign/layout/ChromeSwitch";
+import SiteHeader from "@/components/redesign/layout/SiteHeader";
+import SiteFooter from "@/components/redesign/layout/SiteFooter";
 
 const satoshi = localFont({
   src: [
@@ -23,6 +26,19 @@ const satoshi = localFont({
     },
   ],
   variable: "--font-satoshi",
+  display: "swap",
+});
+
+// Serif italic used for the accent word inside headlines (redesign only).
+const lora = localFont({
+  src: [
+    {
+      path: "../../public/fonts/Lora-MediumItalic.woff2",
+      weight: "500",
+      style: "italic",
+    },
+  ],
+  variable: "--font-lora",
   display: "swap",
 });
 
@@ -174,17 +190,16 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
-      <body className={`${satoshi.className} bg-white`}>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${satoshi.className} ${lora.variable} bg-white`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <GoogleAnalytics />
-        <NavigationLoader />
-        <Navbar />
+        <ChromeSwitch redesign={<SiteHeader />} legacy={<Navbar />} />
         <div className="pt-0">{children}</div>
-        <Footer />
+        <ChromeSwitch redesign={<SiteFooter />} legacy={<Footer />} />
         <CookieConsent />
         <ChatBot />
         <SmoothScroll />

@@ -1,11 +1,15 @@
-import ContactSection from "@/components/home-components/ContactSection";
-import Hero from "@/components/home-components/Hero";
-import AboutSection from "@/components/home-components/AboutSection";
-import ProductStack from "@/components/home-components/ProductStack";
-import AIAdoption from "@/components/home-components/AIAdoption";
-import ServicesIntroSectionV3 from "@/components/home-components/ServicesIntroSectionV3";
-import TestimonialSection from "@/components/home-components/TestimonialSection";
-import FAQAccordion from "@/components/home-components/FAQAccordion";
+import HeroSection from "@/components/redesign/home/HeroSection";
+import ClientStrip from "@/components/redesign/home/ClientStrip";
+import CapabilitiesSection from "@/components/redesign/home/CapabilitiesSection";
+import NumbersSection from "@/components/redesign/home/NumbersSection";
+import WorkSection from "@/components/redesign/home/WorkSection";
+import AISection from "@/components/redesign/home/AISection";
+import ProcessSection from "@/components/redesign/home/ProcessSection";
+import PeopleSection from "@/components/redesign/home/PeopleSection";
+import StackSection from "@/components/redesign/home/StackSection";
+import VoicesSection from "@/components/redesign/home/VoicesSection";
+import FaqSection from "@/components/redesign/home/FaqSection";
+import ContactSection from "@/components/redesign/home/ContactSection";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -57,20 +61,28 @@ const jsonLd = {
 
 const page = () => {
   return (
-    <div className="pt-12 sm:pt-14 md:pt-15">
+    <div className="rd">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Hero />
-      <AboutSection />
-      <ServicesIntroSectionV3 />
-      <AIAdoption />
-      <ProductStack />
-      <TestimonialSection />
-
-      <FAQAccordion />
-      <ContactSection />
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <main id="main">
+        <HeroSection />
+        <ClientStrip />
+        <CapabilitiesSection />
+        <NumbersSection />
+        <WorkSection />
+        <AISection />
+        <ProcessSection />
+        <PeopleSection />
+        <StackSection />
+        <VoicesSection />
+        <FaqSection />
+        <ContactSection />
+      </main>
     </div>
   );
 };

@@ -1,5 +1,10 @@
 import { Metadata } from "next";
-import WhoWeAreClient from "./client";
+import WhoHero from "@/components/redesign/who-we-are/WhoHero";
+import StorySection from "@/components/redesign/who-we-are/StorySection";
+import LeadershipSection from "@/components/redesign/who-we-are/LeadershipSection";
+import TeamSection from "@/components/redesign/who-we-are/TeamSection";
+import CultureSection from "@/components/redesign/who-we-are/CultureSection";
+import JoinSection from "@/components/redesign/who-we-are/JoinSection";
 
 export const metadata: Metadata = {
   title: "Who We Are | Our Team & Engineering Culture",
@@ -32,5 +37,19 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <WhoWeAreClient />;
+  return (
+    <div className="rd">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <main id="main">
+        <WhoHero />
+        <StorySection />
+        <LeadershipSection />
+        <TeamSection />
+        <CultureSection />
+        <JoinSection />
+      </main>
+    </div>
+  );
 }

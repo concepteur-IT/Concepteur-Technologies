@@ -7,14 +7,14 @@ export type Stat = {
 
 export const statsData: Stat[] = [
   {
-    value: 46,
+    value: 47,
     suffix: "+",
     label: "Projects Completed",
     description:
       "Delivered across web, mobile, AI, and enterprise platforms globally.",
   },
   {
-    value: 23,
+    value: 24,
     suffix: "+",
     label: "End-to-End Projects",
     description:

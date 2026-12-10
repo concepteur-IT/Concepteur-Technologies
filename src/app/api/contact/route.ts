@@ -13,9 +13,69 @@ type ContactPayload = {
   captchaToken?: string;
 };
 
+const MAX_FILES = 5;
+const MAX_FILE_BYTES = 10 * 1024 * 1024;
+const ALLOWED_EXTENSIONS = [
+  "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "png", "jpg", "jpeg", "zip",
+];
+
+type Attachment = { filename: string; content: Buffer };
+
+const asText = (value: FormDataEntryValue | null) =>
+  typeof value === "string" ? value : undefined;
+
+/** Accepts the original JSON body, or multipart form data when the visitor attached files. */
+async function readRequest(
+  req: Request,
+): Promise<{ body: ContactPayload; attachments: Attachment[]; error?: string }> {
+  const contentType = req.headers.get("content-type") || "";
+  if (!contentType.includes("multipart/form-data")) {
+    return { body: (await req.json()) as ContactPayload, attachments: [] };
+  }
+
+  const form = await req.formData();
+  const body: ContactPayload = {
+    name: asText(form.get("name")),
+    email: asText(form.get("email")),
+    phone: asText(form.get("phone")),
+    location: asText(form.get("location")),
+    company: asText(form.get("company")),
+    project: asText(form.get("project")),
+    source: asText(form.get("source")),
+    captchaToken: asText(form.get("captchaToken")),
+    services: form.getAll("services").filter((v): v is string => typeof v === "string"),
+  };
+
+  const files = form
+    .getAll("files")
+    .filter((v): v is File => typeof v !== "string" && v.size > 0);
+  if (files.length > MAX_FILES) {
+    return { body, attachments: [], error: `Please attach at most ${MAX_FILES} files.` };
+  }
+  const attachments: Attachment[] = [];
+  for (const file of files) {
+    const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
+    if (!ALLOWED_EXTENSIONS.includes(extension)) {
+      return { body, attachments: [], error: "This file type is not allowed." };
+    }
+    if (file.size > MAX_FILE_BYTES) {
+      return { body, attachments: [], error: "Each file must be 10 MB or smaller." };
+    }
+    attachments.push({
+      // keep only the base name so a crafted filename cannot carry a path
+      filename: file.name.replace(/[\\/]/g, "_"),
+      content: Buffer.from(await file.arrayBuffer()),
+    });
+  }
+  return { body, attachments };
+}
+
 export async function POST(req: Request) {
   try {
-    const body = (await req.json()) as ContactPayload;
+    const { body, attachments, error: requestError } = await readRequest(req);
+    if (requestError) {
+      return NextResponse.json({ error: requestError }, { status: 400 });
+    }
     const {
       name,
       email,
@@ -116,6 +176,7 @@ Phone: ${resolvedPhone}
 Location: ${resolvedLocation}
 Source: ${source}
 Services: ${selectedServices}
+Attachments: ${attachments.length ? attachments.map((a) => a.filename).join(", ") : "None"}
 Project Description:
 ${project}
 `.trim();
@@ -142,6 +203,7 @@ ${project}
       subject,
       text,
       html,
+      attachments,
     });
 
     return NextResponse.json({ ok: true });
