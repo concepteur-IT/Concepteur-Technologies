@@ -1,58 +1,60 @@
 import { Metadata } from "next";
-import CaseStudiesClient from "./client";
+import CaseHero from "@/components/redesign/case-studies/CaseHero";
+import CaseGrid from "@/components/redesign/case-studies/CaseGrid";
+import CaseCta from "@/components/redesign/case-studies/CaseCta";
 
 export const metadata: Metadata = {
-  title: "Case Studies | Enterprise Client Success Stories & Engineering Portfolio",
+  title: "Case Studies | Engineering Portfolio",
   description:
-    "Explore our portfolio of successful digital transformations, AI implementations, mobile apps, and custom enterprise software engineered by Concepteur Technologies.",
+    "Real systems built for real clients. Explore Concepteur Technologies' portfolio of production platforms, AI implementations, and enterprise engineering.",
   keywords: [
     "Case Studies",
     "Client Success Stories",
     "Software Portfolio",
     "AI Case Studies",
     "Enterprise Software Projects",
-    "Concepteur Technologies portfolio"
+    "Concepteur Technologies portfolio",
   ],
-  alternates: {
-    canonical: "/case-studies",
-  },
+  alternates: { canonical: "/case-studies" },
   openGraph: {
-    title: "Case Studies & Client Success Stories | Concepteur Technologies",
+    title: "Case Studies | Concepteur Technologies",
     description:
-      "Explore our portfolio of successful digital transformations, custom software, and AI implementations engineered for enterprise scale.",
+      "Real systems built for real clients. Production platforms, AI implementations, and enterprise engineering.",
     url: "https://concepteurit.com/case-studies",
     siteName: "Concepteur Technologies",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Case Studies & Client Success Stories | Concepteur Technologies",
+    title: "Case Studies | Concepteur Technologies",
     description:
-      "Explore our portfolio of successful digital transformations, custom software, and AI implementations engineered for enterprise scale.",
+      "Real systems built for real clients. Production platforms, AI implementations, and enterprise engineering.",
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Case Studies & Client Success Stories",
+  name: "Case Studies",
   url: "https://concepteurit.com/case-studies",
   description:
-    "Explore our portfolio of successful digital transformations, custom software, and AI implementations engineered for enterprise scale.",
-  publisher: {
-    "@type": "Organization",
-    name: "Concepteur Technologies",
-  },
+    "Real systems built for real clients. Production platforms, AI implementations, and enterprise engineering.",
+  publisher: { "@type": "Organization", name: "Concepteur Technologies" },
 };
 
 export default function Page() {
   return (
-    <main className="bg-white mt-12 sm:mt-14 md:mt-15">
+    <div className="rd">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <CaseStudiesClient />
-    </main>
+      <a className="skip" href="#main">Skip to content</a>
+      <main id="main">
+        <CaseHero />
+        <CaseGrid />
+        <CaseCta />
+      </main>
+    </div>
   );
 }

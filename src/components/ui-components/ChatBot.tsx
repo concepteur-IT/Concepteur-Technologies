@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, Loader2, User, Mail, ArrowRight } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 type Message = {
   role: "user" | "model";
@@ -14,72 +14,28 @@ type HistoryItem = {
   parts: { text: string }[];
 };
 
-const STAR_PATH =
-  "M50 28 C54 40, 60 46, 72 50 C60 54, 54 60, 50 72 C46 60, 40 54, 28 50 C40 46, 46 40, 50 28 Z";
 const MAX_MESSAGES = 10;
 const MESSAGE_LIMIT_WINDOW_MS = 24 * 60 * 60 * 1000;
 const MESSAGE_COUNT_KEY = "chat_message_count";
 const MESSAGE_RESET_KEY = "chat_message_reset_at";
 
-// --- Bot Icon: crossfades between small star and large star on hover ---
-const BotIcon = () => (
-  <div className="relative w-full h-full">
-    {/* Small Star (First Circle) — visible by default */}
-    <svg
-      viewBox="0 0 100 100"
-      className="absolute inset-0 w-full h-full transition-opacity duration-[900ms] opacity-100 group-hover:opacity-0"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <circle cx="50" cy="50" r="48" fill="#0f1115" />
-      <path
-        d={STAR_PATH}
-        fill="white"
-        transform="translate(50 50) scale(1.3) translate(-50 -50)"
-      />
-      <line
-        x1="50"
-        y1="50"
-        x2="98"
-        y2="50"
-        stroke="white"
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-    </svg>
-    {/* Large Star (Second Circle) — visible on hover */}
-    <svg
-      viewBox="0 0 100 100"
-      className="absolute inset-0 w-full h-full transition-opacity duration-[900ms] opacity-0 group-hover:opacity-100"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <circle cx="50" cy="50" r="48" fill="#0f1115" />
-      <path
-        d={STAR_PATH}
-        fill="white"
-        transform="translate(50 50) scale(2.2) translate(-50 -50)"
-      />
-    </svg>
-  </div>
-);
-
 export default function ChatBot() {
+  return null;
   const [isOpen, setIsOpen] = useState(false);
-  const [showGreetingBubble, setShowGreetingBubble] = useState(false);
-  const [greetingIndex, setGreetingIndex] = useState(0);
+  const [showBubble, setShowBubble] = useState(false);
+  const [bubbleIdx, setBubbleIdx] = useState(0);
 
-  const greetings = [
-    "Looking for something? You can ask me!",
+  const bubbles = [
+    "Looking for something? Ask me!",
     "Need help finding a service?",
-    "Hey, ready to start your project?",
+    "Ready to start your project?",
   ];
 
-  // Auth State
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userName, setUserName] = useState("");
   const [userEmail, setUserEmail] = useState("");
   const [isVerifying, setIsVerifying] = useState(false);
 
-  // Chat State
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -88,110 +44,65 @@ export default function ChatBot() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Auto-focus input when chat opens or loading finishes
   useEffect(() => {
     if (isOpen && isAuthenticated && !isLoading) {
-      // Small timeout ensures the DOM has updated before focusing
-      setTimeout(() => {
-        inputRef.current?.focus();
-      }, 50);
+      setTimeout(() => inputRef.current?.focus(), 50);
     }
   }, [isOpen, isAuthenticated, isLoading]);
 
-  // Check LocalStorage for returning users
   useEffect(() => {
-    if (isOpen) {
-      const storedName = localStorage.getItem("chat_user_name");
-      const storedEmail = localStorage.getItem("chat_user_email");
-      const storedCount = localStorage.getItem(MESSAGE_COUNT_KEY);
-      const storedResetAt = localStorage.getItem(MESSAGE_RESET_KEY);
-      const now = Date.now();
+    if (!isOpen) return;
+    const storedName = localStorage.getItem("chat_user_name");
+    const storedEmail = localStorage.getItem("chat_user_email");
+    const storedCount = localStorage.getItem(MESSAGE_COUNT_KEY);
+    const storedResetAt = localStorage.getItem(MESSAGE_RESET_KEY);
+    const now = Date.now();
 
-      if (storedResetAt && Number(storedResetAt) > now) {
-        setMessageCount(Number(storedCount || "0"));
-      } else {
-        localStorage.setItem(MESSAGE_COUNT_KEY, "0");
-        localStorage.setItem(
-          MESSAGE_RESET_KEY,
-          String(now + MESSAGE_LIMIT_WINDOW_MS),
-        );
-        setMessageCount(0);
-      }
-
-      if (storedName && storedEmail) {
-        setUserName(storedName);
-        setUserEmail(storedEmail);
-        setIsAuthenticated(true);
-        if (messages.length === 0) {
-          setMessages([
-            {
-              role: "model",
-              text: `Welcome back, ${storedName}! I'm the Concepteur AI assistant. How can I help you today?`,
-            },
-          ]);
-        }
-      } else if (messages.length === 0) {
-        setMessages([
-          {
-            role: "model",
-            text: "Hello! I'm the Concepteur AI assistant. How can I help you today?",
-          },
-        ]);
-      }
+    if (storedResetAt && Number(storedResetAt) > now) {
+      setMessageCount(Number(storedCount || "0"));
+    } else {
+      localStorage.setItem(MESSAGE_COUNT_KEY, "0");
+      localStorage.setItem(MESSAGE_RESET_KEY, String(now + MESSAGE_LIMIT_WINDOW_MS));
+      setMessageCount(0);
     }
-  }, [isOpen, messages.length]);
+
+    if (storedName && storedEmail) {
+      setUserName(storedName);
+      setUserEmail(storedEmail);
+      setIsAuthenticated(true);
+      if (messages.length === 0) {
+        setMessages([{ role: "model", text: `Welcome back, ${storedName}! How can I help you today?` }]);
+      }
+    } else if (messages.length === 0) {
+      setMessages([{ role: "model", text: "Hello! I'm the Concepteur AI assistant. How can I help you today?" }]);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
 
   useEffect(() => {
-    let hideTimer: number;
-    let rotateInterval: number;
-
-    const showTimer = window.setTimeout(() => {
-      setShowGreetingBubble(true);
-
-      // Rotate messages every 5 seconds
-      rotateInterval = window.setInterval(() => {
-        setGreetingIndex((prev) => (prev + 1) % greetings.length);
-      }, 5000);
-
-      // Auto-hide the bubble after showing all messages (15s total)
-      hideTimer = window.setTimeout(() => {
-        clearInterval(rotateInterval);
-        setShowGreetingBubble(false);
-      }, 15000);
-    }, 20000); // 20 second initial delay
-
-    return () => {
-      window.clearTimeout(showTimer);
-      window.clearTimeout(hideTimer);
-      window.clearInterval(rotateInterval);
-    };
+    let hideTimer: ReturnType<typeof setTimeout>;
+    let rotateInterval: ReturnType<typeof setInterval>;
+    const showTimer = setTimeout(() => {
+      setShowBubble(true);
+      rotateInterval = setInterval(() => setBubbleIdx((p) => (p + 1) % bubbles.length), 5000);
+      hideTimer = setTimeout(() => { clearInterval(rotateInterval); setShowBubble(false); }, 15000);
+    }, 20000);
+    return () => { clearTimeout(showTimer); clearTimeout(hideTimer); clearInterval(rotateInterval); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Auto-scroll to bottom of chat
   useEffect(() => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
-    }
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isLoading]);
 
   const handleAuthSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!userName.trim() || !userEmail.trim()) return;
-
     setIsVerifying(true);
-
-    // Simulate a quick verification delay for UX
     setTimeout(() => {
       localStorage.setItem("chat_user_name", userName.trim());
       localStorage.setItem("chat_user_email", userEmail.trim());
-
-      setMessages([
-        {
-          role: "model",
-          text: `Hi ${userName.trim()}! I'm the Concepteur AI assistant. How can I help you today?`,
-        },
-      ]);
-
+      setMessages([{ role: "model", text: `Hi ${userName.trim()}! I'm the Concepteur AI assistant. How can I help you today?` }]);
       setIsAuthenticated(true);
       setIsVerifying(false);
     }, 600);
@@ -200,70 +111,35 @@ export default function ChatBot() {
   const handleChatSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!input.trim() || isLoading || messageCount >= MAX_MESSAGES) return;
-
     const userMsg = input.trim();
     setInput("");
-
-    const storedResetAt = Number(
-      localStorage.getItem(MESSAGE_RESET_KEY) || "0",
-    );
+    const storedResetAt = Number(localStorage.getItem(MESSAGE_RESET_KEY) || "0");
     const now = Date.now();
     const currentCount = storedResetAt > now ? messageCount : 0;
     const newCount = currentCount + 1;
-    const resetAt =
-      storedResetAt > now ? storedResetAt : now + MESSAGE_LIMIT_WINDOW_MS;
+    const resetAt = storedResetAt > now ? storedResetAt : now + MESSAGE_LIMIT_WINDOW_MS;
     setMessageCount(newCount);
     localStorage.setItem(MESSAGE_COUNT_KEY, String(newCount));
     localStorage.setItem(MESSAGE_RESET_KEY, String(resetAt));
-
-    // Add user message to UI
-    const newMessages: Message[] = [
-      ...messages,
-      { role: "user", text: userMsg },
-    ];
+    const newMessages: Message[] = [...messages, { role: "user", text: userMsg }];
     setMessages(newMessages);
     setIsLoading(true);
-
     try {
-      // Format history for Gemini API (only last 5 messages to save tokens/keep context tight)
-      const recentContext = newMessages.slice(-5);
-      const historyToSend: HistoryItem[] = recentContext
-        .slice(0, -1)
-        .map((msg) => ({
-          role: msg.role === "user" ? "user" : "model",
-          parts: [{ text: msg.text }],
-        }));
-
+      const historyToSend: HistoryItem[] = newMessages.slice(-5, -1).map((msg) => ({
+        role: msg.role === "user" ? "user" : "model",
+        parts: [{ text: msg.text }],
+      }));
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: userMsg,
-          history: historyToSend,
-        }),
+        body: JSON.stringify({ message: userMsg, history: historyToSend }),
       });
-
       const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to fetch response");
-      }
-
+      if (!res.ok) throw new Error(data.error || "Failed to fetch response");
       setMessages((prev) => [...prev, { role: "model", text: data.text }]);
     } catch (err: unknown) {
-      console.error(err);
-      const message =
-        err instanceof Error ? err.message : "Failed to fetch response";
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: "model",
-          text:
-            message === "Failed to fetch response"
-              ? "I'm having trouble connecting to my servers right now."
-              : message,
-        },
-      ]);
+      const message = err instanceof Error ? err.message : "Failed to fetch response";
+      setMessages((prev) => [...prev, { role: "model", text: message === "Failed to fetch response" ? "I'm having trouble connecting right now." : message }]);
     } finally {
       setIsLoading(false);
     }
@@ -271,244 +147,370 @@ export default function ChatBot() {
 
   return (
     <>
-      {/* Floating Toggle Button & Greeting Bubble */}
+      <style>{`
+        .cb-fab { position: fixed; bottom: 28px; right: 28px; z-index: 9998; display: flex; align-items: flex-end; gap: 12px; }
+        @media (min-width: 768px) { .cb-fab { bottom: 36px; right: 36px; } }
+
+        .cb-bubble {
+          background: #000a25; color: #fff;
+          border-radius: 14px 14px 2px 14px;
+          padding: 11px 16px; font-size: .82rem; font-weight: 500;
+          letter-spacing: -0.01em; max-width: 13rem; line-height: 1.4;
+          box-shadow: 0 8px 32px rgba(0,10,37,.18);
+          font-family: Satoshi, system-ui, sans-serif;
+        }
+
+        .cb-btn {
+          width: 54px; height: 54px; border-radius: 50%;
+          background: #000a25; color: #fff;
+          border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+          box-shadow: 0 8px 32px rgba(0,10,37,.22);
+          transition: background .2s, transform .2s;
+          flex-shrink: 0;
+        }
+        .cb-btn:hover { background: #0c62fb; transform: scale(1.06); }
+
+        .cb-win {
+          position: fixed; bottom: 28px; right: 28px; z-index: 9998;
+          width: 380px; max-width: calc(100vw - 24px);
+          height: 580px; max-height: 90vh;
+          display: flex; flex-direction: column;
+          background: #f3f2ef;
+          border: 1px solid #dcdad4;
+          border-radius: 24px;
+          overflow: hidden;
+          box-shadow: 0 32px 80px rgba(0,10,37,.18);
+          font-family: Satoshi, system-ui, sans-serif;
+        }
+        @media (min-width: 768px) { .cb-win { bottom: 36px; right: 36px; } }
+
+        /* Header */
+        .cb-head {
+          background: #000a25; color: #fff;
+          padding: 16px 20px;
+          display: flex; align-items: center; justify-content: space-between; gap: 12px;
+          flex-shrink: 0;
+        }
+        .cb-head-left { display: flex; align-items: center; gap: 12px; }
+        .cb-head-icon {
+          width: 36px; height: 36px; border-radius: 50%;
+          background: #deff4d; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .cb-head-name { font-size: .95rem; font-weight: 500; letter-spacing: -0.02em; }
+        .cb-head-status { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+        .cb-head-dot { width: 6px; height: 6px; border-radius: 50%; background: #deff4d; }
+        .cb-head-online { font-size: .75rem; color: rgba(255,255,255,.6); }
+        .cb-close {
+          width: 32px; height: 32px; border-radius: 50%;
+          background: rgba(255,255,255,.1); border: none; cursor: pointer;
+          display: flex; align-items: center; justify-content: center;
+          color: #fff; transition: background .2s;
+        }
+        .cb-close:hover { background: rgba(255,255,255,.2); }
+
+        /* Auth form */
+        .cb-auth {
+          flex: 1; overflow-y: auto;
+          display: flex; flex-direction: column; justify-content: center;
+          padding: 32px 24px;
+          background: #fff;
+        }
+        .cb-auth-title {
+          font-size: 1.45rem; font-weight: 500; letter-spacing: -0.04em;
+          color: #000a25; margin-bottom: 6px; text-align: center;
+        }
+        .cb-auth-sub { font-size: .88rem; color: #5b6478; text-align: center; margin-bottom: 24px; max-width: 28em; margin-inline: auto; }
+
+        .cb-field { position: relative; margin-bottom: 10px; }
+        .cb-field input {
+          width: 100%; padding: 22px 16px 8px;
+          border: 1px solid #dcdad4; border-radius: 12px;
+          background: #f3f2ef; color: #000a25;
+          font-size: .9rem; font-family: inherit;
+          outline: none; transition: border-color .2s, background .2s;
+          appearance: none;
+        }
+        .cb-field input:focus { border-color: #000a25; background: #fff; }
+        .cb-field label {
+          position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+          font-size: .88rem; color: #5b6478; pointer-events: none;
+          transition: top .18s, font-size .18s, color .18s, transform .18s;
+        }
+        .cb-field input:focus ~ label,
+        .cb-field input:not(:placeholder-shown) ~ label,
+        .cb-field input:-webkit-autofill ~ label {
+          top: 8px; transform: none; font-size: .72rem; color: #0c62fb;
+        }
+        .cb-field input:focus ~ label { color: #0c62fb; }
+        .cb-field--has-val label { top: 8px; transform: none; font-size: .72rem; }
+
+        .cb-submit {
+          margin-top: 6px; width: 100%;
+          display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+          padding: 14px 24px; border-radius: 999px;
+          font-weight: 500; font-size: .92rem;
+          border: 2px solid #000a25; background: #000a25; color: #fff;
+          cursor: pointer; transition: background .2s, border-color .2s;
+          font-family: inherit;
+        }
+        .cb-submit:hover:not(:disabled) { background: #0c62fb; border-color: #0c62fb; }
+        .cb-submit:disabled { background: #dcdad4; border-color: #dcdad4; color: #5b6478; cursor: not-allowed; }
+        .cb-submit .arr {
+          display: inline-grid; place-items: center;
+          width: 20px; height: 20px; border-radius: 50%;
+          background: #deff4d; flex-shrink: 0;
+        }
+        .cb-submit .arr::after {
+          content: ""; width: 6px; height: 6px;
+          border: solid #000a25; border-width: 2px 2px 0 0;
+          transform: rotate(45deg) translate(-1px, 1px);
+        }
+        .cb-submit:disabled .arr { background: rgba(255,255,255,.3); }
+        .cb-submit:disabled .arr::after { border-color: #5b6478; }
+
+        .cb-legal { font-size: .72rem; color: #5b6478; text-align: center; margin-top: 14px; }
+        .cb-legal a { color: #0c62fb; text-decoration: underline; }
+
+        /* Messages */
+        .cb-msgs { flex: 1; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 10px; }
+        .cb-msg { display: flex; }
+        .cb-msg--user { justify-content: flex-end; }
+        .cb-msg--model { justify-content: flex-start; }
+        .cb-bubble-msg {
+          max-width: 82%; padding: 10px 14px;
+          font-size: .88rem; line-height: 1.55; word-break: break-word;
+          border-radius: 18px;
+        }
+        .cb-msg--user .cb-bubble-msg {
+          background: #000a25; color: #fff;
+          border-bottom-right-radius: 4px;
+        }
+        .cb-msg--model .cb-bubble-msg {
+          background: #fff; color: #000a25;
+          border: 1px solid #dcdad4;
+          border-bottom-left-radius: 4px;
+        }
+        .cb-typing {
+          display: flex; gap: 4px; align-items: center;
+          padding: 12px 14px; background: #fff; border: 1px solid #dcdad4;
+          border-radius: 18px; border-bottom-left-radius: 4px; width: fit-content;
+        }
+        .cb-typing span {
+          width: 6px; height: 6px; border-radius: 50%; background: #5b6478;
+          animation: cb-bounce .9s infinite ease-in-out;
+        }
+        .cb-typing span:nth-child(2) { animation-delay: .15s; }
+        .cb-typing span:nth-child(3) { animation-delay: .3s; }
+        @keyframes cb-bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+
+        /* Input bar */
+        .cb-bar {
+          padding: 12px 16px 14px; flex-shrink: 0;
+          background: #fff; border-top: 1px solid #dcdad4;
+        }
+        .cb-bar-row { display: flex; align-items: center; gap: 8px; }
+        .cb-bar input {
+          flex: 1; padding: 11px 14px; border-radius: 999px;
+          border: 1px solid #dcdad4; background: #f3f2ef;
+          font-size: .88rem; font-family: inherit; color: #000a25;
+          outline: none; transition: border-color .2s;
+        }
+        .cb-bar input:focus { border-color: #000a25; }
+        .cb-send {
+          width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+          background: #000a25; border: none; cursor: pointer;
+          display: flex; align-items: center; justify-content: center;
+          transition: background .2s, transform .2s;
+        }
+        .cb-send:hover:not(:disabled) { background: #0c62fb; transform: scale(1.06); }
+        .cb-send:disabled { background: #dcdad4; cursor: not-allowed; }
+        .cb-send::after {
+          content: ""; width: 8px; height: 8px;
+          border: solid #fff; border-width: 2px 2px 0 0;
+          transform: rotate(45deg) translate(-1px, 1px);
+        }
+        .cb-send:disabled::after { border-color: #5b6478; }
+        .cb-bar-meta { display: flex; justify-content: space-between; margin-top: 6px; padding-inline: 2px; }
+        .cb-bar-meta span { font-size: .7rem; color: #5b6478; }
+        .cb-bar-meta .cb-limit-warn { color: #ff4d5f; }
+      `}</style>
+
+      {/* Floating button + bubble */}
       <AnimatePresence>
         {!isOpen && (
-          <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 md:bottom-8 md:right-8 z-[9999] flex items-end gap-3 sm:gap-4 max-w-[calc(100vw-0.75rem)]">
-            {/* Waving Greeting Bubble */}
+          <div className="cb-fab">
             <AnimatePresence>
-              {showGreetingBubble && (
+              {showBubble && (
                 <motion.div
-                  initial={{ opacity: 0, x: 20, scale: 0.9 }}
+                  initial={{ opacity: 0, x: 12, scale: 0.92 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: 90, scale: 0.95 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 220,
-                    damping: 24,
-                  }}
-                  className="relative flex items-center max-w-[17rem] sm:max-w-[22rem] bg-white px-4 py-3 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.12)] border border-gray-100"
+                  exit={{ opacity: 0, x: 40, scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 240, damping: 26 }}
+                  className="cb-bubble"
                 >
                   <AnimatePresence mode="wait">
                     <motion.span
-                      key={greetingIndex}
-                      initial={{ opacity: 0, y: 5 }}
+                      key={bubbleIdx}
+                      initial={{ opacity: 0, y: 4 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -5 }}
-                      transition={{ duration: 0.2 }}
-                      className="text-xs sm:text-sm font-medium text-black pr-1"
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18 }}
+                      style={{ display: "block" }}
                     >
-                      {greetings[greetingIndex]}
+                      {bubbles[bubbleIdx]}
                     </motion.span>
                   </AnimatePresence>
-                  {/* Little triangle pointer pointing right */}
-                  <div className="absolute right-[-6px] bottom-4 w-3 h-3 bg-white border-r border-b border-gray-100 transform -rotate-45" />
                 </motion.div>
               )}
             </AnimatePresence>
 
-            {/* Circular Bot Button */}
             <motion.button
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0, opacity: 0 }}
-              whileTap={{ scale: 0.95 }}
+              whileTap={{ scale: 0.93 }}
               onClick={() => setIsOpen(true)}
-              className="group relative w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-[0_10px_40px_rgba(0,0,0,0.25)] flex items-center justify-center shrink-0 outline-none"
+              className="cb-btn"
               aria-label="Open AI Assistant"
             >
-              <BotIcon />
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                <path d="M12 2 C13 7, 17 11, 22 12 C17 13, 13 17, 12 22 C11 17, 7 13, 2 12 C7 11, 11 7, 12 2 Z" fill="#deff4d"/>
+              </svg>
             </motion.button>
           </div>
         )}
       </AnimatePresence>
 
-      {/* Main Window */}
+      {/* Chat window */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed bottom-3 left-3 right-3 sm:bottom-6 sm:left-auto sm:right-6 md:bottom-8 md:right-8 z-[9999] h-[550px] max-h-[88vh] sm:w-[420px] sm:max-w-[calc(100vw-3rem)] md:w-[380px] bg-white border border-gray-200 rounded-2xl shadow-[0_24px_80px_rgba(0,0,0,0.15)] flex flex-col overflow-hidden"
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="cb-win"
           >
             {/* Header */}
-            <div className="bg-black p-4 flex items-center justify-between z-10 relative">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center shrink-0">
-                  <BotIcon />
+            <div className="cb-head">
+              <div className="cb-head-left">
+                <div className="cb-head-icon">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                    <path d="M12 2 C13 7, 17 11, 22 12 C17 13, 13 17, 12 22 C11 17, 7 13, 2 12 C7 11, 11 7, 12 2 Z" fill="#000a25"/>
+                  </svg>
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white">
-                    Concepteur AI
-                  </h3>
-                  <div className="flex items-center gap-1.5 mt-0.5">
-                    <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                    <span className="text-[11px] text-gray-300">Online</span>
+                  <p className="cb-head-name">Concepteur AI</p>
+                  <div className="cb-head-status">
+                    <div className="cb-head-dot" />
+                    <span className="cb-head-online">Online</span>
                   </div>
                 </div>
               </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="text-gray-400 hover:text-white transition-colors"
-                aria-label="Close chat"
-              >
-                <X className="w-5 h-5" />
+              <button className="cb-close" onClick={() => setIsOpen(false)} aria-label="Close chat">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
+                  <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
               </button>
             </div>
 
-            {/* Auth Form View */}
+            {/* Auth form */}
             {!isAuthenticated ? (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="flex-1 overflow-y-auto bg-[#FAFAFA] flex flex-col p-4 sm:p-6"
-              >
-                <div className="flex-1 flex flex-col justify-center">
-                  <div className="mb-6 sm:mb-8 text-center">
-                    <h4 className="text-lg sm:text-xl font-semibold text-black mb-2 tracking-tight">
-                      Before starting...
-                    </h4>
-                    <p className="text-sm text-gray-500 leading-relaxed">
-                      Please let us know who we are speaking with to personalize
-                      your experience.
-                    </p>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="cb-auth">
+                <p className="cb-auth-title">Before starting&hellip;</p>
+                <p className="cb-auth-sub">Please let us know who we are speaking with to personalise your experience.</p>
+
+                <form onSubmit={handleAuthSubmit}>
+                  <div className={`cb-field${userName ? " cb-field--has-val" : ""}`}>
+                    <input
+                      type="text"
+                      id="cb-name"
+                      required
+                      placeholder=" "
+                      value={userName}
+                      onChange={(e) => setUserName(e.target.value)}
+                      disabled={isVerifying}
+                      autoComplete="name"
+                    />
+                    <label htmlFor="cb-name">Your full name *</label>
+                  </div>
+                  <div className={`cb-field${userEmail ? " cb-field--has-val" : ""}`}>
+                    <input
+                      type="email"
+                      id="cb-email"
+                      required
+                      placeholder=" "
+                      value={userEmail}
+                      onChange={(e) => setUserEmail(e.target.value)}
+                      disabled={isVerifying}
+                      autoComplete="email"
+                    />
+                    <label htmlFor="cb-email">Email address *</label>
                   </div>
 
-                  <form onSubmit={handleAuthSubmit} className="space-y-4">
-                    <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <User className="h-4 w-4 text-gray-400" />
-                      </div>
-                      <input
-                        type="text"
-                        required
-                        value={userName}
-                        onChange={(e) => setUserName(e.target.value)}
-                        placeholder="Your Full Name"
-                        className="w-full bg-white border border-gray-200 rounded-xl pl-11 pr-4 py-3.5 text-sm text-black placeholder:text-gray-400 focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all"
-                        disabled={isVerifying}
-                      />
-                    </div>
+                  <button
+                    type="submit"
+                    className="cb-submit"
+                    disabled={!userName.trim() || !userEmail.trim() || isVerifying}
+                  >
+                    {isVerifying ? (
+                      <Loader2 style={{ width: 16, height: 16, animation: "spin 1s linear infinite" }} />
+                    ) : (
+                      <>
+                        Start conversation
+                        <i className="arr" aria-hidden="true" />
+                      </>
+                    )}
+                  </button>
+                </form>
 
-                    <div className="relative">
-                      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                        <Mail className="h-4 w-4 text-gray-400" />
-                      </div>
-                      <input
-                        type="email"
-                        required
-                        value={userEmail}
-                        onChange={(e) => setUserEmail(e.target.value)}
-                        placeholder="Email Address"
-                        className="w-full bg-white border border-gray-200 rounded-xl pl-11 pr-4 py-3.5 text-sm text-black placeholder:text-gray-400 focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all"
-                        disabled={isVerifying}
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={
-                        !userName.trim() || !userEmail.trim() || isVerifying
-                      }
-                      className="w-full mt-2 bg-black text-white font-semibold flex items-center justify-center gap-2 py-3.5 rounded-xl hover:bg-neutral-800 disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed transition-all duration-300"
-                    >
-                      {isVerifying ? (
-                        <Loader2 className="w-5 h-5 animate-spin" />
-                      ) : (
-                        <>
-                          Start Conversation
-                          <ArrowRight className="w-4 h-4" />
-                        </>
-                      )}
-                    </button>
-                  </form>
-
-                  <p className="text-[10px] text-gray-400 text-center mt-6">
-                    By continuing, you agree to our Terms of Service and Privacy
-                    Policy.
-                  </p>
-                </div>
+                <p className="cb-legal">
+                  By continuing you agree to our{" "}
+                  <a href="/terms-of-service">Terms of Service</a> and{" "}
+                  <a href="/privacy-policy">Privacy Policy</a>.
+                </p>
               </motion.div>
             ) : (
-              /* Chat Interface View */
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="flex-1 flex flex-col min-h-0 bg-[#FAFAFA]"
-              >
-                {/* Message List */}
-                <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-4">
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ flex: 1, display: "flex", flexDirection: "column", minHeight: 0 }}>
+                {/* Messages */}
+                <div className="cb-msgs">
                   {messages.map((msg, idx) => (
-                    <div
-                      key={idx}
-                      className={`flex ${
-                        msg.role === "user" ? "justify-end" : "justify-start"
-                      }`}
-                    >
-                      <div
-                        className={`max-w-[88%] rounded-2xl px-3.5 sm:px-4 py-2.5 text-[13px] sm:text-[14px] leading-relaxed break-words ${
-                          msg.role === "user"
-                            ? "bg-black text-white rounded-br-sm shadow-sm"
-                            : "bg-white border border-gray-200 text-gray-800 rounded-bl-sm shadow-sm"
-                        }`}
-                      >
-                        {msg.text}
-                      </div>
+                    <div key={idx} className={`cb-msg cb-msg--${msg.role}`}>
+                      <div className="cb-bubble-msg">{msg.text}</div>
                     </div>
                   ))}
-
                   {isLoading && (
-                    <div className="flex justify-start">
-                      <div className="bg-white border border-gray-200 rounded-2xl rounded-bl-sm px-4 py-3 shadow-sm">
-                        <Loader2 className="w-4 h-4 text-gray-400 animate-spin" />
+                    <div className="cb-msg cb-msg--model">
+                      <div className="cb-typing">
+                        <span /><span /><span />
                       </div>
                     </div>
                   )}
                   <div ref={messagesEndRef} />
                 </div>
 
-                {/* Input Area */}
-                <div className="p-3 sm:p-4 bg-white border-t border-gray-100 z-10 shrink-0">
-                  <form
-                    onSubmit={handleChatSubmit}
-                    className="relative flex items-center"
-                  >
+                {/* Input */}
+                <div className="cb-bar">
+                  <form onSubmit={handleChatSubmit} className="cb-bar-row">
                     <input
                       ref={inputRef}
                       type="text"
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
-                      placeholder={
-                        messageCount >= MAX_MESSAGES
-                          ? "Daily message limit reached. Try again after 24 hours."
-                          : "Ask about our services..."
-                      }
-                      className="w-full bg-gray-50 border border-gray-200 rounded-full pl-5 pr-12 py-3 text-sm text-black placeholder:text-gray-400 focus:outline-none focus:border-gray-300 focus:ring-1 focus:ring-gray-300 transition-all disabled:opacity-70 disabled:cursor-not-allowed"
+                      placeholder={messageCount >= MAX_MESSAGES ? "Daily limit reached." : "Ask about our services…"}
                       disabled={isLoading || messageCount >= MAX_MESSAGES}
                     />
                     <button
                       type="submit"
-                      disabled={
-                        !input.trim() ||
-                        isLoading ||
-                        messageCount >= MAX_MESSAGES
-                      }
-                      className="absolute right-2 w-8 h-8 rounded-full bg-black text-white flex items-center justify-center disabled:opacity-50 disabled:bg-gray-200 disabled:text-gray-400 transition-colors"
-                    >
-                      <Send className="w-3.5 h-3.5" />
-                    </button>
+                      className="cb-send"
+                      disabled={!input.trim() || isLoading || messageCount >= MAX_MESSAGES}
+                      aria-label="Send"
+                    />
                   </form>
-                  <div className="flex items-center justify-between mt-3 px-1">
-                    <span className="text-[10px] text-gray-400">
-                      AI responses may be inaccurate.
-                    </span>
-                    <span
-                      className={`text-[10px] font-medium ${messageCount >= MAX_MESSAGES ? "text-red-500" : "text-gray-400"}`}
-                    >
-                      {MAX_MESSAGES - messageCount} messages remaining
+                  <div className="cb-bar-meta">
+                    <span>AI responses may be inaccurate.</span>
+                    <span className={messageCount >= MAX_MESSAGES ? "cb-limit-warn" : ""}>
+                      {MAX_MESSAGES - messageCount} remaining
                     </span>
                   </div>
                 </div>
