@@ -172,8 +172,8 @@ export default function ContactForm() {
         <input name="name" placeholder=" " autoComplete="name" required value={data.name} onChange={onText("name")} />
         <span>Your name *</span>
       </label>
-      <label className="fld" data-msg="Please enter a valid email address">
-        <input type="email" name="email" placeholder=" " autoComplete="email" required value={data.email} onChange={onText("email")} />
+      <label className="fld" data-msg="Please enter a valid email address" suppressHydrationWarning>
+        <input type="email" name="email" placeholder=" " autoComplete="email" required suppressHydrationWarning value={data.email} onChange={onText("email")} />
         <span>Email address *</span>
       </label>
       <label className="fld">

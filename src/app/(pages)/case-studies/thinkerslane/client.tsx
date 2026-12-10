@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Ph from "@/components/redesign/ui/Ph";
+import TechTag from "@/components/redesign/case-studies/TechTag";
 
 export default function ThinkerslaneCaseStudyClient() {
   return (
@@ -260,7 +261,7 @@ export default function ThinkerslaneCaseStudyClient() {
             </div>
             <div className="cs-stack-tags">
               {["Next.js", "Node.js", "PostgreSQL"].map((t, i) => (
-                <span className="cs-tech" key={i}>{t}</span>
+                <TechTag key={i} name={t} />
               ))}
             </div>
           </div>
@@ -276,8 +277,8 @@ export default function ThinkerslaneCaseStudyClient() {
               <p className="lede">We build e-commerce platforms that convert — with the operational depth to scale.</p>
             </div>
             <div className="hero-actions">
-              <Link href="/#contact" className="btn btn--ink">Start a conversation</Link>
-              <Link href="/case-studies" className="btn btn--out">All case studies</Link>
+              <Link href="/#contact" className="btn btn--solid">Start a conversation</Link>
+              <Link href="/case-studies" className="btn btn--line">All case studies</Link>
             </div>
           </div>
         </div>

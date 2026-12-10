@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Ph from "@/components/redesign/ui/Ph";
+import TechTag from "./TechTag";
 
 type Solution = { title: string; points: string[] };
 type ArchImpact = { objective: string[]; strategic: string[] };
@@ -296,7 +297,7 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
               </div>
               <div className="cs-stack-tags">
                 {stackArr.map((tech, i) => (
-                  <span className="cs-tech" key={i}>{tech}</span>
+                  <TechTag key={i} name={tech} />
                 ))}
               </div>
             </div>
@@ -313,8 +314,8 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
               <p className="lede">We build systems that scale — web, mobile, AI, or infrastructure.</p>
             </div>
             <div className="hero-actions">
-              <Link href="/#contact" className="btn btn--ink">Start a conversation</Link>
-              <Link href="/case-studies" className="btn btn--out">All case studies</Link>
+              <Link href="/#contact" className="btn btn--solid">Start a conversation</Link>
+              <Link href="/case-studies" className="btn btn--line">All case studies</Link>
             </div>
           </div>
         </div>

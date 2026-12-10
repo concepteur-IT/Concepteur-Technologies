@@ -1,448 +1,201 @@
 "use client";
 
-import { motion, useScroll } from "framer-motion";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, MapPin, ShoppingCart, Search, ScanBarcode, Ticket, QrCode, Receipt } from "lucide-react";
+import Ph from "@/components/redesign/ui/Ph";
+import TechTag from "@/components/redesign/case-studies/TechTag";
 
-export function SectionHeader({
-  number,
-  title,
-  subtitle,
-}: {
-  number: string;
-  title: string;
-  subtitle?: string;
-}) {
-  return (
-    <div className="md:col-span-4 lg:col-span-3 sticky top-32 h-fit mb-12 md:mb-0">
-      <div className="flex flex-col pb-4">
-        <div className="flex items-center gap-4 mb-4">
-          <span className="w-8 h-[1px] bg-[#f5ad76]" />
-          <span className="text-sm font-medium tracking-[0.3em] uppercase text-gray-400">
-            {number} — {subtitle || "Section"}
-          </span>
-        </div>
-        <h2 className="text-3xl md:text-4xl font-light tracking-tight text-black">
-          {title}
-        </h2>
-      </div>
-    </div>
-  );
-}
+const FEATURES = [
+  { icon: MapPin, title: "Authentication & Geo-Tracking", desc: "Secure staff login that captures location and login time and sends it to the admin dashboard for monitoring." },
+  { icon: ShoppingCart, title: "Streamlined Billing Cart", desc: "A cart that instantly calculates subtotals. Staff apply custom discount percentages per transaction, validated on the backend." },
+  { icon: Search, title: "Advanced Product Search", desc: "Find books by name, ISBN or publisher with fast filtering." },
+  { icon: ScanBarcode, title: "ISBN Barcode Scanning", desc: "The device camera scans ISBN barcodes and pulls up book details instantly, cutting manual entry time." },
+  { icon: Ticket, title: "Automated QR Coupon Generation", desc: "When a purchase meets the criteria, the app generates a unique QR coupon for future use." },
+  { icon: QrCode, title: "QR Code Redemption", desc: "Staff scan a customer's coupon in the app; eligibility is validated and the discount applied to the bill." },
+  { icon: Receipt, title: "Invoice Retrieval & Printing", desc: "Full transaction history lets staff retrieve and print invoices any time, simplifying reconciliation." },
+];
+
+const ISSUES = [
+  ["Manual attendance tracking lacks precision and offers limited transparency for administrators.", "A secure authentication module with automatic geo-location and timestamp capture."],
+  ["Manual billing or semi-digital systems often result in pricing errors and inconsistent discounts.", "A structured cart-based billing system that automates price calculations, tax handling and backend validation."],
+  ["Locating a specific book quickly slows down the billing process without digital aid.", "An advanced multi-parameter product search (title, ISBN, publisher)."],
+  ["Typing ISBN numbers manually increases the likelihood of input errors.", "ISBN barcode scanning integrated into the app via native camera access."],
+  ["Encouraging repeat purchases requires an organized promotional mechanism.", "An automated purchase-threshold coupon generation system."],
+  ["Manual coupon validation can lead to fraud or duplication.", "A QR-based scanning feature that validates authenticity, eligibility and usage status via API."],
+  ["Retrieving post-sale invoices days after purchase is difficult without an organized history.", "All transactions stored centrally, allowing rapid search and re-printing."],
+];
 
 export default function SuprokashCaseStudyClient() {
   return (
-    <div className="bg-white min-h-screen text-black selection:bg-[#0b2f33] selection:text-white font-sans">
-      {/* Back Button */}
-      <div className="absolute top-8 left-5 md:left-[15%] z-50">
-        <Link
-          href="/case-studies"
-          className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-white/50 hover:text-white transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" /> Back to Case Studies
-        </Link>
-      </div>
-
-      {/* Minimalist Architectural Hero */}
-      <header className="w-full pt-32 pb-12 px-5 md:px-[15%]">
-        <div className="flex flex-col lg:flex-row border border-gray-200 custom-notch-tl-br overflow-hidden shadow-sm">
-          {/* Main Title Area */}
-          <div className="flex-1 bg-white p-8 md:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-gray-200">
+    <div className="rd">
+      {/* ── Hero: dark, phone-led ─────────────────────────────────── */}
+      <section className="sk-hero section" id="top">
+        <div className="wrap">
+          <p className="crumbs">
+            <Link href="/">Home</Link><span>/</span>
+            <Link href="/case-studies">Case Studies</Link><span>/</span>
+            <span>Suprokash</span>
+          </p>
+          <div className="sk-hero-grid">
             <div>
-              <div className="flex items-center gap-4 mb-8">
-                <span className="w-8 h-[1px] bg-[#f5ad76]" />
-                <span className="text-xs font-bold uppercase tracking-[0.3em] text-gray-400">
-                  Case Study
-                </span>
+              <span className="cs-tag">Mobile App · Retail</span>
+              <h1>Suprokash.<br /><em>Billing in the aisle.</em></h1>
+              <p className="lede">Modernizing retail bookstore operations through a mobile-first billing ecosystem.</p>
+              <div className="sk-spec">
+                <div><span>Platform</span><strong>Mobile App</strong></div>
+                <div><span>Frontend</span><strong>React Native</strong></div>
+                <div><span>Backend</span><strong>CodeIgniter 4</strong></div>
+                <div><span>Database</span><strong>MySQL</strong></div>
               </div>
-              <h1 className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tight text-black leading-none mb-6">
-                Suprokash.
-              </h1>
-              <p className="text-xl md:text-3xl text-gray-500 font-light tracking-tight max-w-xl leading-relaxed">
-                Modernizing retail bookstore operations through a mobile-first
-                billing ecosystem.
-              </p>
-            </div>
-
-            {/* Developer Avatars */}
-            <div className="mt-16 flex flex-wrap items-center gap-6">
-              <span className="text-xs font-bold uppercase tracking-widest text-gray-400 shrink-0">
-                Core Team
-              </span>
-              <div className="flex -space-x-3">
-                {[
-                  { name: "Proparna Das", init: "PD", role: "Developer" },
-                  { name: "Ankur Saha", init: "AS", role: "Developer" },
-                  { name: "Spandan Saha", init: "SS", role: "Developer" },
-                ].map((member, i) => (
-                  <div
-                    key={i}
-                    className="relative group cursor-pointer z-10 hover:z-20"
-                  >
-                    <div className="w-12 h-12 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center text-xs font-medium text-black hover:bg-[#0b2f33] hover:text-white hover:border-[#0b2f33] transition-colors">
-                      {member.init}
+              <div className="cs-team-row">
+                <span className="cs-team-label">Core Team</span>
+                <div className="cs-avatars">
+                  {[
+                    { name: "Proparna Das", init: "PD", role: "Developer" },
+                    { name: "Ankur Saha", init: "AS", role: "Developer" },
+                    { name: "Spandan Saha", init: "SS", role: "Developer" },
+                  ].map((m, i) => (
+                    <div className="cs-avatar-wrap" key={i}>
+                      <div className="cs-avatar">{m.init}</div>
+                      <div className="cs-avatar-tip"><span>{m.name}</span><span>{m.role}</span></div>
                     </div>
-
-                    <div className="absolute top-14 left-1/2 -translate-x-1/2 mt-3 px-4 py-2 bg-[#0b2f33] text-white text-xs opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap shadow-xl pointer-events-none flex flex-col items-center custom-notch-tl-br">
-                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 border-4 border-transparent border-b-[#0b2f33]" />
-                      <span className="font-semibold tracking-wide">
-                        {member.name}
-                      </span>
-                      <span className="text-[10px] text-[#f5ad76] tracking-widest uppercase mt-0.5">
-                        {member.role}
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
-          </div>
-
-          {/* Metadata Sidebar */}
-          <div className="w-full lg:w-[320px] bg-[#FAFAF9] flex flex-col shrink-0">
-            <div className="p-8 border-b border-gray-200 flex-1">
-              <span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">
-                Platform
-              </span>
-              <span className="block text-lg text-black font-medium">
-                Mobile App
-              </span>
-            </div>
-
-            <div className="p-8 border-b border-gray-200 flex-1 bg-white">
-              <span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">
-                Frontend
-              </span>
-              <span className="block text-lg text-black font-medium">
-                React Native
-              </span>
-            </div>
-
-            <div className="p-8 border-b border-gray-200 flex-1">
-              <span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">
-                Backend
-              </span>
-              <span className="block text-lg text-black font-medium">
-                Codeigniter 4
-              </span>
-            </div>
-
-            <div className="p-8 flex-1 bg-white">
-              <span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">
-                Database
-              </span>
-              <span className="block text-base text-gray-800 font-light leading-relaxed font-medium">
-                MySQL
-              </span>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Content Layout */}
-      <main className="w-full px-5 md:px-[15%] mb-40">
-        {/* 01: Overview */}
-        <div className="grid md:grid-cols-12 gap-8 lg:gap-16 mb-24 md:mb-32 pt-12 border-t border-gray-100 mt-12">
-          <SectionHeader
-            number="01"
-            title="Overview"
-            subtitle="Project Context"
-          />
-          <div className="md:col-span-8 lg:col-span-9">
-            <div className="prose prose-lg max-w-none text-gray-600 font-light leading-relaxed space-y-8">
-              <p className="text-2xl md:text-3xl font-light text-black border-l-2 border-[#0b2f33] pl-6 mb-12 leading-snug">
-                This project involves the development of a dedicated mobile
-                billing application designed exclusively for bookstore staff to
-                modernize and optimize in-store sales operations. The system was
-                built to eliminate inefficiencies associated with manual billing
-                methods, reduce human error, and provide a structured,
-                technology-driven workflow for handling book sales.
-              </p>
-              <p>
-                Traditionally, billing processes in retail bookstores often rely
-                on manual entries, desktop-based systems, or fragmented tools
-                that slow down checkout and increase the likelihood of pricing
-                discrepancies. This mobile solution transforms that process by
-                equipping staff members with a handheld, real-time billing
-                platform that allows them to generate invoices instantly from
-                anywhere within the store environment.
-              </p>
-              <p>
-                The application enables staff to search and select books from
-                the inventory, automatically calculate totals based on pricing
-                logic, apply applicable discounts or taxes, and generate
-                structured invoices within seconds. Every transaction is
-                securely transmitted to the backend system, ensuring centralized
-                data storage and synchronized record management.
-              </p>
-
-              <div className="mt-16 bg-[#FAFAF9] border border-gray-100 p-8 md:p-12 custom-notch-tl-br shadow-sm">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-black mb-8 flex items-center gap-4">
-                  <span className="w-6 h-[1px] bg-black"></span>
-                  Architecture Approach
-                </h3>
-                <ul className="space-y-5 font-light text-lg text-black">
-                  <li className="flex gap-4 items-center group">
-                    <div className="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center shrink-0 group-hover:bg-[#0b2f33] group-hover:border-[#0b2f33] transition-colors">
-                      <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" />
-                    </div>
-                    <span>
-                      The frontend is developed using React Native, providing a
-                      responsive and cross-platform mobile interface tailored
-                      for ease of use in a fast-paced retail environment.
-                    </span>
-                  </li>
-                  <li className="flex gap-4 items-center group">
-                    <div className="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center shrink-0 group-hover:bg-[#0b2f33] group-hover:border-[#0b2f33] transition-colors">
-                      <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" />
-                    </div>
-                    <span>
-                      The backend is built with CodeIgniter 4, implementing
-                      RESTful APIs to handle authentication, billing logic,
-                      inventory management, and transaction persistence.
-                    </span>
-                  </li>
-                  <li className="flex gap-4 items-center group">
-                    <div className="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center shrink-0 group-hover:bg-[#0b2f33] group-hover:border-[#0b2f33] transition-colors">
-                      <ArrowRight className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors" />
-                    </div>
-                    <span>
-                      A centralized database maintains books, pricing, stock
-                      quantities, and invoice history, ensuring data integrity
-                      and traceability.
-                    </span>
-                  </li>
-                </ul>
+            <div className="sk-phones">
+              <div className="sk-phone sk-phone--back">
+                <Ph id="cs-suprokash-scan" tone="#c7b9ff" alt="ISBN barcode scanning screen" ratio="9 / 19">
+                  <div className="ph-in"><strong>Image prompt</strong><span>Mobile app screen scanning a book ISBN barcode with a camera viewfinder frame, lavender UI, flat mockup</span></div>
+                </Ph>
+              </div>
+              <div className="sk-phone">
+                <Ph id="cs-suprokash-cart" tone="#d9ff3f" alt="Billing cart screen" ratio="9 / 19">
+                  <div className="ph-in"><strong>Image prompt</strong><span>Mobile billing cart screen listing books with subtotal, discount field and a bold Generate Invoice button, chartreuse accent, flat mockup</span></div>
+                </Ph>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* 02: Key Features */}
-        <div className="grid md:grid-cols-12 gap-8 lg:gap-16 mb-24 md:mb-32 border-t border-gray-100 pt-12">
-          <SectionHeader
-            number="02"
-            title="Features"
-            subtitle="System Focus Areas"
-          />
-          <div className="md:col-span-8 lg:col-span-9">
-            <h3 className="text-4xl md:text-5xl font-light tracking-tight mb-16 text-black">
-              A frictionless retail environment.
-            </h3>
+      {/* ── 01 Overview: text + context image ─────────────────────── */}
+      <section className="section">
+        <div className="wrap">
+          <div className="sk-over">
+            <div>
+              <p className="sk-kicker">01 — Overview</p>
+              <h2 className="sk-h">A handheld billing platform for <em>bookstore staff.</em></h2>
+              <p className="sk-p">A dedicated mobile billing application built exclusively for bookstore staff to modernize and optimize in-store sales. It removes the inefficiencies of manual billing, reduces human error, and gives staff a structured, technology-driven workflow.</p>
+              <p className="sk-p">Traditional retail billing relies on manual entries, desktop systems or fragmented tools that slow checkout and invite pricing discrepancies. This app lets staff generate invoices instantly from anywhere in the store.</p>
+              <p className="sk-p">Staff search and select books from inventory, totals are calculated from pricing logic, discounts and taxes are applied, and a structured invoice is generated within seconds. Every transaction is securely sent to the backend for centralized, synchronized records.</p>
+            </div>
+            <Ph id="cs-suprokash-store" tone="#aef0f7" alt="Bookstore staff billing on a phone" ratio="4 / 5">
+              <div className="ph-in"><strong>Image prompt</strong><span>Bookstore employee in an aisle holding a smartphone, scanning a book, warm shop lighting, shallow depth of field, editorial photography</span></div>
+            </Ph>
+          </div>
+          <div className="sk-arch">
+            {[
+              ["Frontend", "React Native", "A responsive cross-platform mobile interface tailored for a fast-paced retail environment."],
+              ["Backend", "CodeIgniter 4", "RESTful APIs for authentication, billing logic, inventory management and transaction persistence."],
+              ["Database", "MySQL", "A centralized store for books, pricing, stock and invoice history, ensuring integrity and traceability."],
+            ].map(([k, v, d], i) => (
+              <div className="sk-arch-card" key={i}>
+                <span>{k}</span>
+                <h3>{v}</h3>
+                <p>{d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <div className="space-y-0">
-              {[
-                {
-                  title: "Authentication & Geo-Tracking",
-                  desc: "Secure authentication mechanism for staff access. Automatically captures the staff member’s geographic location and login timestamp, securely transmitting it to the admin dashboard for monitoring.",
-                },
-                {
-                  title: "Streamlined Billing Cart",
-                  desc: "A cart-based billing system that instantly calculates subtotals. Staff can apply custom discount percentages per transaction with rigorous backend validation.",
-                },
-                {
-                  title: "Advanced Product Search",
-                  desc: "Robust search with filtering options allows staff to locate books using book name, ISBN number, or publisher-based filtering.",
-                },
-                {
-                  title: "ISBN Barcode Scanning",
-                  desc: "Integrates device camera scanning for ISBN barcodes. Instantly retrieves corresponding book details, reducing manual entry time and accelerating the checkout process.",
-                },
-                {
-                  title: "Automated QR Coupon Generation",
-                  desc: "Dynamic coupon generation tied to purchase amounts. When a customer’s purchase meets criteria, generating a unique QR coupon for future use.",
-                },
-                {
-                  title: "QR Code Redemption",
-                  desc: "Staff can scan customer coupon QR codes directly within the app. The system automatically validates eligibility and applies the calculated discount to the current bill.",
-                },
-                {
-                  title: "Invoice Retrieval & Printing",
-                  desc: "The system maintains complete transaction history, allowing staff to retrieve and print invoices at any time to ensure transparency and simplify reconciliation.",
-                },
-              ].map((feature, i) => (
-                <div
-                  key={i}
-                  className="group py-8 border-b border-gray-200 hover:pl-6 transition-all duration-300"
-                >
-                  <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-12">
-                    <span className="text-xs font-mono font-medium bg-gray-100 px-3 py-1 text-gray-500 group-hover:bg-[#0b2f33] group-hover:text-white transition-colors shrink-0 mt-1">
-                      0{i + 1}
-                    </span>
-                    <div>
-                      <h4 className="text-xl md:text-2xl font-medium text-black mb-3">
-                        {feature.title}
-                      </h4>
-                      <p className="text-gray-600 font-light leading-relaxed">
-                        {feature.desc}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
+      {/* ── 02 Features: horizontal scroller ──────────────────────── */}
+      <section className="section section--paper" id="features">
+        <div className="wrap">
+          <p className="sk-kicker">02 — Features</p>
+          <h2 className="sk-h">A frictionless <em>retail environment.</em></h2>
+        </div>
+        <div className="sk-rail" tabIndex={0} aria-label="Features, scroll horizontally">
+          {FEATURES.map((f, i) => (
+            <article className="sk-card" key={i}>
+              <span className="sk-card-n">0{i + 1}</span>
+              <span className="sk-card-ico"><f.icon size={22} /></span>
+              <h3>{f.title}</h3>
+              <p>{f.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ── 03 Challenges: problem → fix ledger ───────────────────── */}
+      <section className="section" id="challenges">
+        <div className="wrap">
+          <p className="sk-kicker">03 — Challenges</p>
+          <h2 className="sk-h">Seven problems, <em>seven fixes.</em></h2>
+          <div className="sk-ledger">
+            <div className="sk-ledger-head"><span>Challenge</span><span /><span>Solution</span></div>
+            {ISSUES.map(([c, s], i) => (
+              <div className="sk-row" key={i}>
+                <p><b>0{i + 1}</b>{c}</p>
+                <span className="sk-row-arr"><ArrowRight size={18} /></span>
+                <p className="sk-row-sol">{s}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 04 Strategy: bento ────────────────────────────────────── */}
+      <section className="sk-strat section" id="strategy">
+        <div className="wrap">
+          <p className="sk-kicker">04 — Strategy</p>
+          <h2 className="sk-h">API-driven, <em>decoupled architecture.</em></h2>
+          <p className="sk-p sk-p--wide">A decoupled design keeps the system scalable and maintainable. It allows independent development, simpler debugging and future extensions such as reporting dashboards, multi-branch sync or ERP integrations.</p>
+          <div className="sk-bento">
+            <div className="sk-b sk-b--img">
+              <Ph id="cs-suprokash-architecture" tone="#c7b9ff" alt="Decoupled architecture" ratio="4 / 3">
+                <div className="ph-in"><strong>Image prompt</strong><span>Clean diagram of a mobile app connected by API arrows to a server and database, navy and chartreuse on dark background, minimal vector style</span></div>
+              </Ph>
+            </div>
+            <div className="sk-b"><h3>Mobile-first operational design</h3><p>Architected around real retail workflows — fast scanning, minimal input and quick checkout — rather than adapting a desktop system.</p></div>
+            <div className="sk-b"><h3>Performance optimization</h3><p>Fewer interaction steps through multi-parameter search, ISBN scanning and auto-calculated billing, so checkout stays quick at peak hours.</p></div>
+            <div className="sk-b"><h3>Centralized integrity</h3><p>One database keeps inventory, transactions and staff login logs consistent; sensitive operations run server-side to prevent manipulation.</p></div>
+            <div className="sk-b sk-b--hi"><h3>Strategic outcome</h3><p>Traditional bookstore billing becomes a streamlined digital process, with a strong technical foundation for growth.</p></div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Stack ─────────────────────────────────────────────────── */}
+      <section className="cs-stack section section--paper" id="stack">
+        <div className="wrap">
+          <div className="cs-stack-in">
+            <div className="cs-stack-left">
+              <h2>The <em>stack.</em></h2>
+              <p>Technologies chosen for performance, scalability, and long-term maintainability.</p>
+            </div>
+            <div className="cs-stack-tags">
+              {["React Native", "CodeIgniter 4", "MySQL"].map((t, i) => <TechTag key={i} name={t} />)}
             </div>
           </div>
         </div>
+      </section>
 
-        {/* 03: Challenges & Solutions */}
-        <div className="grid md:grid-cols-12 gap-8 lg:gap-16 mb-24 md:mb-32 border-t border-gray-100 pt-12">
-          <SectionHeader
-            number="03"
-            title="Challenges"
-            subtitle="Issue Matrix"
-          />
-          <div className="md:col-span-8 lg:col-span-9">
-            <div className="grid sm:grid-cols-2 gap-6">
-              {[
-                {
-                  challenge:
-                    "Manual attendance tracking lacks precision and offers limited transparency for administrators.",
-                  solution:
-                    "A secure authentication module implemented with automatic geo-location and timestamp capture.",
-                },
-                {
-                  challenge:
-                    "Manual billing or semi-digital systems often result in pricing errors and inconsistent discounts.",
-                  solution:
-                    "A structured cart-based billing system developed to automate price calculations, tax handling, and backend validation.",
-                },
-                {
-                  challenge:
-                    "Locating a specific book quickly slows down the billing process without digital aid.",
-                  solution:
-                    "An advanced multi-parameter product search system implemented (Title, ISBN, Publisher).",
-                },
-                {
-                  challenge:
-                    "Typing ISBN numbers manually increases the likelihood of input errors.",
-                  solution:
-                    "ISBN barcode scanning functionality integrated into the mobile application via native camera access.",
-                },
-                {
-                  challenge:
-                    "Encouraging repeat purchases requires an organized promotional mechanism.",
-                  solution:
-                    "An automated purchase-threshold coupon generation system introduced.",
-                },
-                {
-                  challenge:
-                    "Manual coupon validation can lead to fraud or duplication.",
-                  solution:
-                    "A QR-based scanning feature created that validates authenticity, eligibility, and usage status via API.",
-                },
-                {
-                  challenge:
-                    "Retrieving post-sale invoices days after purchase is difficult without an organized history.",
-                  solution:
-                    "All transactions are stored centrally in the database allowing rapid search and re-printing.",
-                },
-              ].map((cs, i) => (
-                <div
-                  key={i}
-                  className="p-8 border border-gray-100 bg-[#FAFAF9] group hover:bg-white hover:border-gray-300 transition-colors custom-notch-tl-br flex flex-col justify-between"
-                >
-                  <h5 className="text-xs font-bold uppercase tracking-widest text-black mb-8 flex items-center justify-between border-b border-gray-200 pb-4">
-                    <span>Issue {i + 1}</span>
-                    <span className="text-[#f5ad76] font-mono">0{i + 1}</span>
-                  </h5>
-                  <div className="space-y-8">
-                    <div>
-                      <span className="inline-block text-[10px] font-bold tracking-widest uppercase text-gray-500 mb-3">
-                        Challenge
-                      </span>
-                      <p className="text-black font-light leading-relaxed text-base">
-                        {cs.challenge}
-                      </p>
-                    </div>
-                    <div>
-                      <span className="inline-block text-[10px] font-bold tracking-widest uppercase text-[#0b2f33] mb-3">
-                        Solution
-                      </span>
-                      <p className="text-gray-600 font-light leading-relaxed text-base">
-                        {cs.solution}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
+      {/* ── CTA ───────────────────────────────────────────────────── */}
+      <section className="join section">
+        <div className="wrap">
+          <div className="join-in">
+            <div>
+              <h2>Modernizing your<br />retail <em>floor?</em></h2>
+              <p className="lede">We build mobile tools that make in-store operations faster and error-free.</p>
+            </div>
+            <div className="hero-actions">
+              <Link href="/#contact" className="btn btn--solid">Start a conversation</Link>
+              <Link href="/case-studies" className="btn btn--line">All case studies</Link>
             </div>
           </div>
         </div>
-
-        {/* 04: Strategy & Outcome */}
-        <div className="grid md:grid-cols-12 gap-8 lg:gap-16 border-t border-gray-100 pt-12">
-          <SectionHeader
-            number="04"
-            title="Strategy"
-            subtitle="Analysis & Outcome"
-          />
-          <div className="md:col-span-8 lg:col-span-9">
-            <h3 className="text-3xl md:text-5xl font-light tracking-tight mb-8 text-black">
-              API-Driven, Decoupled Architecture
-            </h3>
-            <p className="text-xl text-gray-600 font-light mb-16 leading-relaxed">
-              To ensure scalability and maintainability, the system was designed
-              using a decoupled architecture. This separation allowed
-              independent development, simplified debugging, and future
-              extensibility (e.g., adding reporting dashboards, multi-branch
-              sync, or ERP integrations).
-            </p>
-
-            <div className="grid md:grid-cols-2 gap-8 mb-24">
-              {[
-                {
-                  title: "Mobile-First Operational Design",
-                  desc: "Instead of adapting a desktop-based system to mobile, the application was architected around real-world retail workflows—fast scanning, minimal input, and quick checkout execution. The entire billing cycle occurs frictionlessly from a handheld device.",
-                },
-                {
-                  title: "Performance Optimization",
-                  desc: "Retail environments demand speed. The strategy minimized interaction steps via multi-parameter search, ISBN scanning, and auto-calculated billing logic. Reducing taps to ensure rapid checkout during peak hours.",
-                },
-                {
-                  title: "Centralized Integrity",
-                  desc: "A centralized database maintains strict consistency between inventory records, transaction lifecycles, and staff login logs. Sensitive operations process server-side to prevent manipulation.",
-                },
-                {
-                  title: "Strategic Outcome",
-                  desc: "The application successfully transforms traditional bookstore billing into a streamlined digital process while laying a strong technical foundation for future growth and scale.",
-                },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="bg-white border border-gray-100 p-8 custom-notch-tl-br hover:shadow-sm transition-shadow flex flex-col justify-between"
-                >
-                  <h4 className="text-xl font-medium mb-4 text-black">
-                    {item.title}
-                  </h4>
-                  <p
-                    className={`text-base leading-relaxed ${item.title === "Strategic Outcome" ? "text-black font-medium" : "text-gray-600 font-light"}`}
-                  >
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </main>
-
-      {/* Next Case Study Footer */}
-      <footer className="border-t border-gray-200 bg-[#0b2f33] text-white relative overflow-hidden">
-        <Link
-          href="/case-studies"
-          className="block relative z-10 p-12 md:p-24 lg:p-32 group"
-        >
-          <h2 className="text-sm font-bold tracking-widest uppercase mb-6 text-[#f5ad76] group-hover:text-white transition-colors">
-            Return To
-          </h2>
-          <div className="flex items-center justify-between">
-            <h3 className="text-4xl md:text-7xl lg:text-9xl font-light tracking-tight group-hover:translate-x-8 transition-transform duration-700">
-              Directory
-            </h3>
-            <ArrowUpRight className="w-12 h-12 md:w-24 md:h-24 opacity-50 text-[#f5ad76] group-hover:text-white group-hover:opacity-100 group-hover:rotate-45 transition-all duration-700" />
-          </div>
-        </Link>
-      </footer>
+      </section>
     </div>
   );
 }
