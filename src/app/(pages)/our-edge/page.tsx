@@ -2,7 +2,10 @@ import { Metadata } from "next";
 import EdgeHero from "@/components/redesign/our-edge/EdgeHero";
 import FoundationSection from "@/components/redesign/our-edge/FoundationSection";
 import MultiplierSection from "@/components/redesign/our-edge/MultiplierSection";
+import ScaleSection from "@/components/redesign/our-edge/ScaleSection";
+import IntelligentSection from "@/components/redesign/our-edge/IntelligentSection";
 import StandardsSection from "@/components/redesign/our-edge/StandardsSection";
+import EvolutionSection from "@/components/redesign/our-edge/EvolutionSection";
 import EdgeCta from "@/components/redesign/our-edge/EdgeCta";
 
 export const metadata: Metadata = {
@@ -45,7 +48,10 @@ export default function Page() {
         <EdgeHero />
         <FoundationSection />
         <MultiplierSection />
+        <ScaleSection />
+        <IntelligentSection />
         <StandardsSection />
+        <EvolutionSection />
         <EdgeCta />
       </main>
     </div>

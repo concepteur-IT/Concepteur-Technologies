@@ -25,7 +25,7 @@ export default function TechTag({ name }: { name: string }) {
       ) : (
         <span className="cs-tech-dot" aria-hidden="true" />
       )}
-      {name}
+      <span className="cs-tech-name">{name}</span>
     </span>
   );
 }

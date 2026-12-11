@@ -3,16 +3,18 @@ import { EDGE_CTA } from "@/data/redesign/ourEdge";
 
 export default function EdgeCta() {
   return (
-    <section className="join edge-cta">
-      <div className="wrap edge-cta-in">
-        <div>
-          <h2>
-            {EDGE_CTA.titleBefore}
-            <em>{EDGE_CTA.titleAccent}</em>
-          </h2>
-          <p className="lede">{EDGE_CTA.lede}</p>
+    <section className="join edge-cta" id="conclusion">
+      <div className="wrap">
+        <p className="lede edge-cta-lede">{EDGE_CTA.lede}</p>
+        <ol className="edge-cta-manifesto">
+          {EDGE_CTA.manifesto.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ol>
+        <div className="edge-cta-tag">
+          <p>That is the difference we bring.</p>
         </div>
-        <div className="hero-actions">
+        <div className="hero-actions edge-cta-actions">
           <Link className="btn btn--solid" href="/#contact">
             {EDGE_CTA.primaryCta}
             <i className="arr" />

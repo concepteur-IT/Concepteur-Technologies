@@ -167,12 +167,15 @@ export default function SuprokashCaseStudyClient() {
       </section>
 
       {/* ── Stack ─────────────────────────────────────────────────── */}
-      <section className="cs-stack section section--paper" id="stack">
+      <section className="cs-stack section" id="stack">
         <div className="wrap">
           <div className="cs-stack-in">
-            <div className="cs-stack-left">
-              <h2>The <em>stack.</em></h2>
-              <p>Technologies chosen for performance, scalability, and long-term maintainability.</p>
+            <div className="cs-stack-head">
+              <div className="cs-stack-left">
+                <h2>The <em>stack.</em></h2>
+                <p>Technologies chosen for performance, scalability, and long-term maintainability.</p>
+              </div>
+              <span className="cs-stack-count">03</span>
             </div>
             <div className="cs-stack-tags">
               {["React Native", "CodeIgniter 4", "MySQL"].map((t, i) => <TechTag key={i} name={t} />)}

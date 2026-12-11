@@ -62,8 +62,8 @@ const META: Record<string, Meta> = {
     h1em: "AI-native.",
   },
   "flipkart-academy-scoa": {
-    tone: "#ffeac3",
-    heroPrompt: "Enterprise LMS dashboard on a large monitor, course management interface with student analytics, modern office setting, Flipkart Academy branding visible, editorial corporate photography",
+    tone: "#c7d4ff",
+    heroPrompt: "Enterprise LMS dashboard on a large monitor, course management interface with student analytics, modern office setting, clean blue UI, editorial corporate photography",
     h1: "LMS at enterprise",
     h1em: "scale.",
   },
@@ -288,12 +288,15 @@ export default function CaseStudyDetail({ study }: { study: CaseStudy }) {
 
       {/* ── Tech Stack ────────────────────────────────────────────── */}
       {stackArr.length > 0 && (
-        <section className="cs-stack section section--paper" id="stack">
+        <section className="cs-stack section" id="stack">
           <div className="wrap">
             <div className="cs-stack-in">
-              <div className="cs-stack-left">
-                <h2>The <em>stack.</em></h2>
-                <p>Technologies chosen to solve this problem reliably in production.</p>
+              <div className="cs-stack-head">
+                <div className="cs-stack-left">
+                  <h2>The <em>stack.</em></h2>
+                  <p>Technologies chosen to solve this problem reliably in production.</p>
+                </div>
+                <span className="cs-stack-count">{String(stackArr.length).padStart(2, "0")}</span>
               </div>
               <div className="cs-stack-tags">
                 {stackArr.map((tech, i) => (

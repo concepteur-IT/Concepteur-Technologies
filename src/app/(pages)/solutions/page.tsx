@@ -1,5 +1,11 @@
 import { Metadata } from "next";
-import SolutionsClient from "./client";
+import SolutionsHero from "@/components/redesign/solutions/SolutionsHero";
+import DigitalTransformSection from "@/components/redesign/solutions/DigitalTransformSection";
+import AiAdoptionSection from "@/components/redesign/solutions/AiAdoptionSection";
+import ProcessAutoSection from "@/components/redesign/solutions/ProcessAutoSection";
+import LegacyModernSection from "@/components/redesign/solutions/LegacyModernSection";
+import PerformanceSection from "@/components/redesign/solutions/PerformanceSection";
+import SolutionsCta from "@/components/redesign/solutions/SolutionsCta";
 
 export const metadata: Metadata = {
   title: "Enterprise Solutions | Digital Transformation & AI Adoption",
@@ -33,6 +39,37 @@ export const metadata: Metadata = {
   },
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Enterprise Digital Solutions",
+  provider: {
+    "@type": "Organization",
+    name: "Concepteur Technologies",
+  },
+  description:
+    "Digital transformation, AI adoption, process automation, and legacy modernization solutions engineered for scalable performance.",
+};
+
 export default function SolutionsPage() {
-  return <SolutionsClient />;
+  return (
+    <div className="rd">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <main id="main">
+        <SolutionsHero />
+        <DigitalTransformSection />
+        <AiAdoptionSection />
+        <ProcessAutoSection />
+        <LegacyModernSection />
+        <PerformanceSection />
+        <SolutionsCta />
+      </main>
+    </div>
+  );
 }

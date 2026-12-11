@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import NomadQuestCaseStudyClient from "./client";
 
 export const metadata: Metadata = {
-  title: "Case Study: AI Travel Infrastructure with MCP | NomadQuest",
+  title: "Case Study: AI Travel Infrastructure with MCP | Concepteur Technologies",
   description:
     "How Concepteur Technologies transformed a legacy travel platform into an AI-native MCP architecture with Azure APIM and secure Stripe payment isolation.",
   keywords: [
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Model Context Protocol MCP",
     "Azure APIM AI integration",
     "Stripe AI payment workflow",
-    "NomadQuest case study",
+    "MCP travel platform case study",
     "Concepteur Technologies case study"
   ],
   alternates: {

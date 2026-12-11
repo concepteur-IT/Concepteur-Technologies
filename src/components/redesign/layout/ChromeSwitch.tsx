@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 /** Paths that already use the redesigned look. Every other page keeps the legacy header and footer. */
-const REDESIGNED = ["/", "/who-we-are", "/our-edge", "/case-studies"];
+const REDESIGNED = ["/", "/who-we-are", "/our-edge", "/case-studies", "/solutions"];
 const REDESIGNED_PREFIXES = ["/capabilities/", "/case-studies/"];
 
 export function isRedesigned(pathname: string) {

@@ -93,7 +93,7 @@ export const caseStudies = [
 
     phaseComparison: {
       phase1:
-        "Phase 1 was originally developed by **Brainium Infotech Inc**, utilizing a Node.js backend with REST APIs and a React frontend to enable AI-powered trip recommendations and itinerary planning. As the platform evolved, the client sought to transition beyond the traditional REST-based architecture toward a more scalable, AI-native MCP framework — which led them to partner with us for the Phase 2 transformation.",
+        "Phase 1 was originally built by another development company using a Node.js backend, REST APIs, and a React frontend to enable AI-powered trip recommendations and itinerary planning. As the platform evolved, the client sought to transition beyond the traditional REST-based architecture toward a more scalable, AI-native MCP framework — which led them to partner with us for the Phase 2 transformation.",
       phase2:
         "Fully MCP-driven architecture built in Node.js, consolidating Duffel APIs into modular MCP tools and exposing a unified Azure APIM endpoint for multi-AI integration and secure payment orchestration.",
     },
@@ -188,18 +188,18 @@ export const caseStudies = [
   {
     slug: "flipkart-academy-scoa",
     title:
-      "Architecting a Scalable Backend & Frontend for Flipkart Academy SCOA via ViSolutionz",
+      "Architecting a Scalable Backend & Frontend for an Enterprise Supply Chain Academy LMS",
     template: "template1",
     tag: "Enterprise LMS / EdTech",
     shortDesc:
-      "Delivered a mission-critical learning management system (LMS) for Flipkart SCOA. We architected a scalable Node.js backend and a high-performance Next.js frontend, enabling dynamic course creation, resilient multi-channel notifications, and high-concurrency exam processing.",
+      "Delivered a mission-critical learning management system for a large-scale Supply Chain Operations Academy. We architected a scalable Node.js backend and a high-performance Next.js frontend, enabling dynamic course creation, resilient multi-channel notifications, and high-concurrency exam processing.",
     gradient: "from-blue-700 to-yellow-500",
     results: {
       scale: "High Concurrency",
       uptime: "Near-perfect",
       delivery: "5 Months",
     },
-    client: "Flipkart",
+    client: "Enterprise Supply Chain Academy",
     domain: "https://flipkartacademy-scoa.in/",
     platform: "Next.js Frontend + Node.js Backend + PostgreSQL + Redis",
     role: "Comprehensive Backend Development & End-to-End Frontend Architecture",
@@ -226,7 +226,7 @@ export const caseStudies = [
     ],
 
     overview:
-      "Over a rigorous 5-month development cycle in collaboration with ViSolutionz.com, our specialized engineering team delivered a mission-critical platform for Flipkart Academy SCOA. Tasked with building the entire core infrastructure of a modern Learning Management System (LMS), we successfully architected, developed, and deployed a highly scalable, secure, and resilient backend alongside a responsive, interactive frontend. The resulting system effortlessly powers complex workflows ranging from user onboarding and dynamic enrollments to high-concurrency exam processing and automated multi-channel notifications.",
+      "Over a rigorous 5-month development cycle, our specialized engineering team delivered a mission-critical platform for a large-scale Supply Chain Operations Academy. Tasked with building the entire core infrastructure of a modern Learning Management System, we successfully architected, developed, and deployed a highly scalable, secure, and resilient backend alongside a responsive, interactive frontend. The resulting system effortlessly powers complex workflows ranging from user onboarding and dynamic enrollments to high-concurrency exam processing and automated multi-channel notifications.",
 
     challenge: [
       "Handling high concurrency during exam windows and major registration drives without locking the database or crashing the server.",
@@ -326,7 +326,7 @@ export const caseStudies = [
       {
         month: "Month 1: Discovery & Architecture",
         description:
-          "Collaborated with ViSolutionz to finalize API contracts, define the UI/UX design system, and set up the Next.js repository with CI/CD pipelines.",
+          "Finalized API contracts, defined the UI/UX design system, and set up the Next.js repository with CI/CD pipelines.",
       },
       {
         month: "Month 2-3: Core Development (Learner Portal)",
@@ -348,7 +348,7 @@ export const caseStudies = [
     businessImpact: [
       "Enhanced User Engagement: The modern, fluid UI drastically improved the learner experience, resulting in higher course completion rates compared to legacy systems.",
       "Operational Efficiency: The powerful admin portal reduced the time required for instructors to create courses and manage learner cohorts.",
-      "Future-Proof Scalability: The React 19 / Next.js 16 architecture ensures the platform is ready to scale as Flipkart expands its training programs across new verticals.",
+      "Future-Proof Scalability: The React 19 / Next.js 16 architecture ensures the platform is ready to scale as the academy expands its training programs across new verticals.",
     ],
 
     architecturalImpact: {
@@ -358,9 +358,9 @@ export const caseStudies = [
         "Achieved near-perfect uptime by decoupling third-party dependencies through job queues.",
       ],
       strategic: [
-        "Provided ViSolutionz and Flipkart with a highly maintainable, future-proof codebase ready for feature expansion.",
+        "Delivered a highly maintainable, future-proof codebase ready for feature expansion across new training verticals.",
         "Delivered a consumer-grade user experience that balances complex business logic effortlessly.",
-        "Established Flipkart Academy SCOA as a state-of-the-art training ecosystem for supply chain operations.",
+        "Established a state-of-the-art training ecosystem for large-scale supply chain operations learning.",
       ],
     },
   },

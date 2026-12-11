@@ -49,10 +49,10 @@ export const MENU: MenuItem[] = [
   {
     key: "sol",
     label: "Solutions",
-    href: "/#capabilities",
+    href: "/solutions",
     subs: [
+      { label: "All solutions", href: "/solutions" },
       { label: "AI adoption", href: "/#ai" },
-      { label: "Technology stack", href: "/#stack" },
       { label: "How we deliver", href: "/#process" },
       { label: "All capabilities", href: "/#capabilities" },
     ],

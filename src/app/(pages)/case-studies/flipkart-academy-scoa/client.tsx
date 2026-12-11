@@ -1,382 +1,368 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import {
+  BookOpen,
+  Users,
+  Bell,
+  ShieldCheck,
+  BarChart2,
+  Layers,
+  ClipboardList,
+  Zap,
+} from "lucide-react";
+import Ph from "@/components/redesign/ui/Ph";
+import TechTag from "@/components/redesign/case-studies/TechTag";
 import { caseStudies } from "@/data/case-studies";
+
+const FEATURES = [
+  { icon: BookOpen,      title: "Dynamic Course Builder",       desc: "Multi-step form workflow for creating courses, modules, lessons, and assessments — including drag-and-drop question ordering." },
+  { icon: Users,         title: "Learner Dashboard",            desc: "Resume-anywhere video progress, interactive quizzes, downloadable resources, and real-time progress bars." },
+  { icon: Bell,          title: "Multi-Channel Notifications",  desc: "BullMQ worker architecture offloads Email, WhatsApp, and SMS — OTPs are prioritized, all messages logged." },
+  { icon: ShieldCheck,   title: "Dual-Tier Auth & RBAC",        desc: "JWT + OTP student auth and a full Role-Based Access Control system for administrators, with Redis session invalidation." },
+  { icon: BarChart2,     title: "Analytics & Reporting",        desc: "Recharts dashboards surface completion rates, scores, and cohort growth. CSV export for offline analysis." },
+  { icon: Layers,        title: "High-Concurrency Exam Engine", desc: "Exam windows with thousands of concurrent users handled via Redis queuing and BullMQ — no database locks." },
+  { icon: ClipboardList, title: "Audit & Compliance Trails",    desc: "Every admin action, student activity, and notification dispatched is logged in dedicated audit tables." },
+  { icon: Zap,           title: "Virtual Data Tables",          desc: "TanStack React Table with server-side pagination renders thousands of records at 60fps — no DOM freeze." },
+];
+
+const STACK = [
+  "Next.js (v16)", "React 19", "Node.js (v22+)", "Express 5",
+  "PostgreSQL 16+", "Redis 7+", "BullMQ", "Tailwind CSS v4",
+  "Zustand", "React Hook Form", "Zod", "TanStack React Table",
+  "Recharts", "Framer Motion", "@dnd-kit", "Sharp",
+];
+
+const TIMELINE = [
+  { label: "Month 1", title: "Discovery & Architecture", desc: "Finalized API contracts, defined the UI/UX design system, and set up the Next.js repository with CI/CD pipelines." },
+  { label: "Month 2–3", title: "Core Learner Portal", desc: "Authentication, the primary dashboard, course consumption interfaces, video player integration." },
+  { label: "Month 4", title: "Admin Portal & Workflows", desc: "Heavy admin tools, data tables, the course builder, and the assessment engine." },
+  { label: "Month 5", title: "Polish, Optimization & UAT", desc: "Performance tuning (Core Web Vitals), cross-browser testing, edge case fixes, and User Acceptance Testing." },
+];
 
 export default function FlipkartCaseStudyClient() {
   const study = caseStudies.find((c) => c.slug === "flipkart-academy-scoa");
-
   if (!study) return null;
 
-  return (
-    <div className="bg-white min-h-screen text-black selection:bg-black selection:text-white font-sans">
-      {/* Back Button */}
-      <div className="pt-32 w-full px-5 md:px-[15%]">
-        <Link
-          href="/case-studies"
-          className="inline-flex items-center gap-2 text-sm font-semibold tracking-widest uppercase hover:text-gray-500 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" /> Back to Case Studies
-        </Link>
-      </div>
+  const solutions = (study.solution ?? []) as Array<{ title: string; points: string[] }>;
+  const frontendChallenges = (study as any).frontendChallenges as Array<{ title: string; issue: string; solution: string }> | undefined;
 
-      {/* Hero Header */}
-      <header className="w-full py-12 md:py-20 px-5 md:px-[15%]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 border-b border-black pb-12">
-          {/* Left Column: Title & Teams */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
-            <div>
-              {study.tag && (
-                <span className="inline-block text-xs font-mono uppercase tracking-widest text-gray-500 mb-6 border border-black/10 px-3 py-1">
-                  {study.tag}
-                </span>
-              )}
-              {study.title && (
-                <h1 className="text-4xl md:text-5xl lg:text-7xl font-sans font-bold tracking-tighter leading-tight mb-8">
-                  {study.title}
-                </h1>
-              )}
+  return (
+    <div className="rd">
+
+      {/* ── Hero ─────────────────────────────────────────────────── */}
+      <section className="scoa-hero section" id="top">
+        <div className="wrap">
+          <p className="crumbs">
+            <Link href="/">Home</Link><span>/</span>
+            <Link href="/case-studies">Case Studies</Link><span>/</span>
+            <span>Supply Chain Academy LMS</span>
+          </p>
+
+          <div className="scoa-hero-grid">
+            <div className="scoa-hero-left">
+              <span className="cs-tag">Enterprise LMS · EdTech</span>
+              <h1>LMS at enterprise<br /><em>scale.</em></h1>
+              <p className="lede">A complete Learning Management System for a large-scale Supply Chain Operations Academy — built from scratch in 5 months, handling high-concurrency exams, multi-channel notifications, and a full course lifecycle.</p>
+
+              <div className="scoa-spec">
+                <div><span>Platform</span><strong>Next.js + Node.js</strong></div>
+                <div><span>Database</span><strong>PostgreSQL + Redis</strong></div>
+                <div><span>Delivery</span><strong>5 Months</strong></div>
+                <div><span>Scale</span><strong>High Concurrency</strong></div>
+              </div>
             </div>
 
-            {/* Teams Section */}
-            <div className="flex flex-wrap items-center gap-4 mt-8 lg:mt-auto">
-              <span className="text-xs font-mono uppercase tracking-widest text-gray-400 shrink-0">
-                Main Developer
-              </span>
-              <div className="flex">
-                <div className="relative group cursor-pointer z-10 w-10 h-10 rounded-full bg-white border border-black flex items-center justify-center text-xs font-mono font-semibold text-black hover:bg-black hover:text-white transition-colors shadow-sm">
-                  PD
-                  <div className="absolute top-12 left-1/2 -translate-x-1/2 mt-3 px-3 py-2 bg-black text-white text-xs opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 whitespace-nowrap shadow-xl pointer-events-none flex flex-col items-center">
-                    <div className="absolute bottom-full left-1/2 -translate-x-1/2 border-4 border-transparent border-b-black" />
-                    <span className="font-semibold font-sans tracking-wide">
-                      Proparna Das
-                    </span>
-                    <span className="text-[10px] text-gray-400 font-mono tracking-widest uppercase mt-0.5">
-                      Main Developer
-                    </span>
-                  </div>
+            <div className="scoa-hero-visual">
+              <Ph
+                id="cs-scoa-dashboard"
+                tone="#1a1f3c"
+                alt="Supply Chain Academy LMS admin dashboard"
+                ratio="4 / 3"
+              >
+                <div className="ph-in">
+                  <strong>Image prompt</strong>
+                  <span>Enterprise LMS admin dashboard on a large monitor showing course management table, learner analytics charts, blue and white UI, modern office, editorial corporate photography</span>
                 </div>
+              </Ph>
+              <div className="scoa-hero-float">
+                <Ph
+                  id="cs-scoa-learner"
+                  tone="#2d3561"
+                  alt="Learner dashboard on tablet"
+                  ratio="3 / 4"
+                >
+                  <div className="ph-in">
+                    <strong>Image prompt</strong>
+                    <span>Learner dashboard on tablet showing course progress bar, video lesson, blue accent UI, clean minimal EdTech interface, editorial photography</span>
+                  </div>
+                </Ph>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Descriptions & Metadata */}
-          <div className="lg:col-span-5 flex flex-col gap-10">
-            {study.shortDesc && (
-              <p className="text-xl text-gray-600 font-light tracking-tight leading-relaxed">
-                {study.shortDesc}
-              </p>
-            )}
+          <div className="cs-stats">
+            <div className="cs-stat"><b>5 Months</b><span>End-to-end delivery</span></div>
+            <div className="cs-stat"><b>High Concurrency</b><span>Exam engine scale</span></div>
+            <div className="cs-stat"><b>Near-perfect</b><span>Uptime</span></div>
+            <div className="cs-stat"><b>16 Technologies</b><span>In the stack</span></div>
+          </div>
+        </div>
+      </section>
 
-            {/* Metadata Box */}
-            <div className="flex flex-col gap-4 text-xs font-mono uppercase tracking-widest text-gray-500 border border-black/10 p-8 bg-gray-50">
-              {study.platform && (
-                <div className="flex flex-col sm:flex-row sm:justify-between gap-2 sm:gap-12 border-b border-black/10 pb-4">
-                  <span className="shrink-0">Platform</span>
-                  <span className="text-black sm:text-right leading-relaxed normal-case w-full sm:max-w-[200px]">
-                    {study.platform}
-                  </span>
+      {/* ── 01 Overview ──────────────────────────────────────────── */}
+      <section className="section">
+        <div className="wrap">
+          <div className="scoa-over">
+            <div>
+              <p className="sk-kicker">01 — Overview</p>
+              <h2 className="sk-h">An entire LMS,<br /><em>built in five months.</em></h2>
+              <p className="sk-p">We were brought in to design and build the entire core infrastructure of a modern Learning Management System for a large-scale Supply Chain Operations Academy. No prior codebase. No shortcuts.</p>
+              <p className="sk-p">In five months, we delivered a production-ready platform handling everything from student onboarding and dynamic enrollments to high-concurrency exam processing, automated notifications, and a full administrative portal with analytics.</p>
+            </div>
+            <Ph
+              id="cs-scoa-overview"
+              tone="#e8ecff"
+              alt="Instructor using the course builder"
+              ratio="4 / 5"
+            >
+              <div className="ph-in">
+                <strong>Image prompt</strong>
+                <span>Instructor at a desk using a laptop showing an LMS course builder interface with drag-and-drop module ordering, clean office lighting, editorial photography</span>
+              </div>
+            </Ph>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 02 Challenges ────────────────────────────────────────── */}
+      <section className="section section--paper" id="challenges">
+        <div className="wrap">
+          <p className="sk-kicker">02 — Challenges</p>
+          <h2 className="sk-h">Six hard problems,<br /><em>one platform.</em></h2>
+          <div className="scoa-chal-grid">
+            {(study.challenge ?? []).map((chal, i) => (
+              <div className="scoa-chal-card" key={i}>
+                <span className="scoa-chal-n">0{i + 1}</span>
+                <p>{chal}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 03 Architecture bento ────────────────────────────────── */}
+      <section className="scoa-arch section" id="architecture">
+        <div className="wrap">
+          <p className="sk-kicker">03 — Architecture</p>
+          <h2 className="sk-h">Layered by design,<br /><em>resilient by default.</em></h2>
+          <p className="sk-p sk-p--wide">The backend is built on a strict Controller → Service → Repository → Model pattern for testability. Every third-party dependency is decoupled behind a queue so a provider outage never breaks the user experience.</p>
+
+          <div className="sk-bento" style={{ marginTop: "clamp(32px,4vw,56px)" }}>
+            <div className="sk-b sk-b--img">
+              <Ph
+                id="cs-scoa-arch"
+                tone="#0d1035"
+                alt="Architecture diagram"
+                ratio="4 / 3"
+              >
+                <div className="ph-in">
+                  <strong>Image prompt</strong>
+                  <span>Clean enterprise architecture diagram showing Next.js frontend connected to Node.js API layer, PostgreSQL database, Redis cache, and BullMQ worker queues with arrows, dark navy background, blue accent, minimal vector style</span>
                 </div>
-              )}
-              {study.client && (
-                <div className="flex flex-col sm:flex-row sm:justify-between gap-2 sm:gap-12 border-b border-black/10 pb-4 pt-2">
-                  <span className="shrink-0">Client</span>
-                  <span className="text-black sm:text-right">
-                    {study.client}
-                  </span>
-                </div>
-              )}
-              {/* @ts-ignore */}
-              {study.country && (
-                <div className="flex flex-col sm:flex-row sm:justify-between gap-2 sm:gap-12 border-b border-black/10 pb-4 pt-2">
-                  <span className="shrink-0">Country</span>
-                  <span className="text-black sm:text-right">
-                    {/* @ts-ignore */}
-                    {study.country}
-                  </span>
-                </div>
-              )}
-              {study.domain && (
-                <div className="flex flex-col sm:flex-row sm:justify-between gap-2 sm:gap-12 border-b border-black/10 pb-4 pt-2">
-                  <span className="shrink-0">Domain</span>
-                  <span className="text-black sm:text-right lowercase selection:bg-black selection:text-white">
-                    {study.domain}
-                  </span>
-                </div>
-              )}
-              {study.role && (
-                <div className="flex flex-col gap-2 pt-2">
-                  <span className="shrink-0">Role</span>
-                  <span className="text-black leading-relaxed font-sans text-sm normal-case">
-                    {study.role}
-                  </span>
-                </div>
-              )}
+              </Ph>
+            </div>
+            <div className="sk-b">
+              <h3>Node.js + Express 5</h3>
+              <p>Non-blocking I/O on Node v22+ with Express 5 for fast, layered RESTful APIs with full ACID compliance via PostgreSQL 16+.</p>
+            </div>
+            <div className="sk-b">
+              <h3>Redis + BullMQ queues</h3>
+              <p>All notifications — Email, WhatsApp, SMS — are offloaded to workers. OTPs are prioritized. Failed jobs retry with exponential backoff.</p>
+            </div>
+            <div className="sk-b">
+              <h3>Stateless JWT auth</h3>
+              <p>Student module uses JWT access tokens + OTP verification. Admins get a full RBAC system. Redis handles real-time session invalidation.</p>
+            </div>
+            <div className="sk-b sk-b--hi">
+              <h3>Near-perfect uptime under load</h3>
+              <p>Exam windows with thousands of concurrent users are queued through Redis — no database locks, no server crashes, no blocked sessions.</p>
             </div>
           </div>
         </div>
-      </header>
+      </section>
 
-      <main className="w-full px-5 md:px-[15%] pb-40">
-        {/* Metrics Row */}
-        {study.results && (
-          <section className="mb-24 md:mb-32 pt-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {Object.entries(study.results).map(([key, value]) => (
-                <div
-                  key={key}
-                  className="border border-black/10 p-8 flex flex-col justify-center items-center text-center bg-gray-50 hover:border-black transition-colors"
-                >
-                  <span className="text-3xl lg:text-4xl font-light text-black tracking-tighter mb-4">
-                    {value as string}
-                  </span>
-                  <span className="text-xs font-mono tracking-widest uppercase text-gray-500">
-                    {key.replace(/([A-Z])/g, " $1").trim()}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Overview section */}
-        {study.overview && (
-          <section className="mb-24 md:mb-32">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-8 pb-4 border-b border-black/10">
-              Overview
-            </h2>
-            <p className="text-2xl md:text-3xl font-light text-black leading-snug max-w-5xl">
-              {study.overview}
-            </p>
-          </section>
-        )}
-
-        {/* Challenges */}
-        {study.challenge && (
-          <section className="mb-24 md:mb-32">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-8 pb-4 border-b border-black/10">
-              Key Challenges
-            </h2>
-            <div className="flex flex-col gap-6 max-w-4xl">
-              {(study.challenge as string[]).map((chal, idx) => (
-                <div
-                  key={idx}
-                  className="flex gap-6 border-b border-black/10 pb-6 group hover:border-black transition-colors"
-                >
-                  <span className="text-sm font-mono text-gray-400 shrink-0 pt-0.5">
-                    {(idx + 1).toString().padStart(2, "0")}
-                  </span>
-                  <p className="text-lg text-gray-800 font-light leading-relaxed">
-                    {chal}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Frontend Specific Challenges */}
-        {/* @ts-ignore */}
-        {study.frontendChallenges && (
-          <section className="mb-24 md:mb-32">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-8 pb-4 border-b border-black/10">
-              Frontend Specific Challenges
-            </h2>
-            <div className="grid md:grid-cols-2 gap-8 md:gap-16">
-              {/* @ts-ignore */}
-              {study.frontendChallenges.map((chal, idx) => (
-                <div
-                  key={idx}
-                  className="border border-black p-10 bg-white hover:bg-gray-50 transition-colors"
-                >
-                  <h3 className="text-sm font-semibold uppercase tracking-widest text-black mb-6">
-                    {chal.title}
-                  </h3>
-                  <div className="space-y-4">
-                    <p className="text-gray-800 font-light leading-relaxed">
-                      <strong className="font-semibold text-black">
-                        The Issue:
-                      </strong>{" "}
-                      {chal.issue}
-                    </p>
-                    <p className="text-gray-800 font-light leading-relaxed">
-                      <strong className="font-semibold text-black">
-                        The Solution:
-                      </strong>{" "}
-                      {chal.solution}
-                    </p>
+      {/* ── 04 Frontend challenges ───────────────────────────────── */}
+      {frontendChallenges && frontendChallenges.length > 0 && (
+        <section className="section" id="frontend">
+          <div className="wrap">
+            <p className="sk-kicker">04 — Frontend Engineering</p>
+            <h2 className="sk-h">Two tricky UI problems,<br /><em>solved cleanly.</em></h2>
+            <div className="scoa-fe-grid">
+              {frontendChallenges.map((fc, i) => (
+                <div className="scoa-fe-card" key={i}>
+                  <span className="scoa-fe-n">0{i + 1}</span>
+                  <h3>{fc.title.replace(/^Challenge \d+:\s*/i, "")}</h3>
+                  <div className="scoa-fe-row">
+                    <div>
+                      <span className="scoa-fe-label">The issue</span>
+                      <p>{fc.issue}</p>
+                    </div>
+                    <div>
+                      <span className="scoa-fe-label">The fix</span>
+                      <p>{fc.solution}</p>
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
+      )}
 
-        {/* Solutions */}
-        {study.solution && (
-          <section className="mb-24 md:mb-32">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-8 pb-4 border-b border-black/10">
-              Technical Solutions
-            </h2>
-            <div className="grid md:grid-cols-2 gap-x-12 gap-y-16">
-              {(
-                study.solution as Array<{ title: string; points: string[] }>
-              ).map((sol, idx) => (
-                <div key={idx}>
-                  <h3 className="text-2xl font-semibold tracking-tight text-black mb-6 flex items-center gap-4">
-                    <span className="w-8 h-px bg-black/20 shrink-0"></span>
-                    {sol.title}
-                  </h3>
-                  <ul className="space-y-4 text-justify">
-                    {sol.points.map((pt, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-4 text-gray-600 text-sm md:text-base font-light px-0 md:px-12"
-                      >
-                        <span className="w-1.5 h-1.5 bg-black/20 rounded-full shrink-0 mt-2" />
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
+      {/* ── 05 Features rail ─────────────────────────────────────── */}
+      <section className="section section--paper" id="features">
+        <div className="wrap">
+          <p className="sk-kicker">05 — Features</p>
+          <h2 className="sk-h">Everything a learning<br /><em>platform needs.</em></h2>
+        </div>
+        <div className="sk-rail" tabIndex={0} aria-label="Features, scroll horizontally">
+          {FEATURES.map((f, i) => (
+            <article className="sk-card" key={i}>
+              <span className="sk-card-n">0{i + 1}</span>
+              <span className="sk-card-ico"><f.icon size={22} /></span>
+              <h3>{f.title}</h3>
+              <p>{f.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ── 06 Solutions ─────────────────────────────────────────── */}
+      <section className="section" id="solutions">
+        <div className="wrap">
+          <p className="sk-kicker">06 — Solutions</p>
+          <h2 className="sk-h">How we <em>solved it.</em></h2>
+          <div className="cs-sol-grid cs-sol-grid--2" style={{ marginTop: "clamp(32px,4vw,56px)" }}>
+            {solutions.map((sol, i) => (
+              <div className="cs-sol-card" key={i}>
+                <span className="cs-sol-idx">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{sol.title}</h3>
+                <ul className="cs-sol-pts">
+                  {sol.points.map((pt, j) => (
+                    <li key={j}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 07 Timeline ──────────────────────────────────────────── */}
+      <section className="scoa-timeline section" id="timeline">
+        <div className="wrap">
+          <p className="sk-kicker">07 — Timeline</p>
+          <h2 className="sk-h">Five months,<br /><em>one delivery.</em></h2>
+          <div className="scoa-tl">
+            {TIMELINE.map((t, i) => (
+              <div className="scoa-tl-item" key={i}>
+                <div className="scoa-tl-marker">
+                  <span className="scoa-tl-dot" />
+                  {i < TIMELINE.length - 1 && <span className="scoa-tl-line" />}
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Methodology */}
-        {/* @ts-ignore */}
-        {study.methodology && (
-          <section className="mb-24 md:mb-32">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-8 pb-4 border-b border-black/10">
-              Development Methodology & Timeline
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {/* @ts-ignore */}
-              {study.methodology.map((phase, idx) => (
-                <div
-                  key={idx}
-                  className="border border-black/10 p-8 bg-gray-50 hover:border-black transition-colors flex flex-col h-full"
-                >
-                  <h3 className="text-sm font-semibold uppercase tracking-widest text-black mb-4">
-                    {phase.month}
-                  </h3>
-                  <p className="text-gray-600 text-sm font-light leading-relaxed mt-auto">
-                    {phase.description}
-                  </p>
+                <div className="scoa-tl-body">
+                  <span className="scoa-tl-label">{t.label}</span>
+                  <h3>{t.title}</h3>
+                  <p>{t.desc}</p>
                 </div>
-              ))}
-            </div>
-          </section>
-        )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-        {/* Business Impact Specifics */}
-        {/* @ts-ignore */}
-        {study.businessImpact && (
-          <section className="mb-24 md:mb-32">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-8 pb-4 border-b border-black/10">
-              Business Impact & Results
-            </h2>
-            <div className="flex flex-col gap-6 max-w-4xl">
-              {/* @ts-ignore */}
-              {study.businessImpact.map((impact, idx) => {
-                const [title, desc] = impact.split(":");
+      {/* ── 08 Impact ────────────────────────────────────────────── */}
+      <section className="cs-arch-band section" id="impact">
+        <div className="wrap">
+          <div className="cs-arch-in">
+            <div className="cs-arch-left">
+              <h2>Engineering<br /><em>impact.</em></h2>
+              <p>Objective outcomes and strategic value delivered to the academy.</p>
+            </div>
+            <div className="cs-arch-cols">
+              <div className="cs-arch-col">
+                <h3>Objective</h3>
+                <ul>
+                  {(study.architecturalImpact?.objective ?? []).map((o, i) => <li key={i}>{o}</li>)}
+                </ul>
+              </div>
+              <div className="cs-arch-col">
+                <h3>Strategic</h3>
+                <ul>
+                  {(study.architecturalImpact?.strategic ?? []).map((s, i) => <li key={i}>{s}</li>)}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Stack ────────────────────────────────────────────────── */}
+      <section className="cs-stack section" id="stack">
+        <div className="wrap">
+          <div className="cs-stack-in">
+            <div className="cs-stack-head">
+              <div className="cs-stack-left">
+                <h2>The <em>stack.</em></h2>
+                <p>Technologies chosen to deliver a production-grade enterprise LMS in five months.</p>
+              </div>
+              <span className="cs-stack-count">{String(STACK.length).padStart(2, "0")}</span>
+            </div>
+            <div className="cs-stack-tags">
+              {STACK.map((t, i) => <TechTag key={i} name={t} />)}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 09 Business Impact ───────────────────────────────────── */}
+      {(study as any).businessImpact && (study as any).businessImpact.length > 0 && (
+        <section className="section section--paper" id="business-impact">
+          <div className="wrap">
+            <p className="sk-kicker">09 — Business Impact</p>
+            <h2 className="sk-h">What it meant <em>for the business.</em></h2>
+            <div className="cs-sol-grid cs-sol-grid--2" style={{ marginTop: "clamp(32px,4vw,56px)" }}>
+              {((study as any).businessImpact as string[]).map((item: string, i: number) => {
+                const [title, ...rest] = item.split(":");
                 return (
-                  <div
-                    key={idx}
-                    className="flex gap-6 border-b border-black/10 pb-6 group hover:border-black transition-colors"
-                  >
-                    <span className="text-sm font-mono text-gray-400 shrink-0 pt-0.5">
-                      <ArrowUpRight className="w-4 h-4" />
-                    </span>
-                    <p className="text-lg text-gray-800 font-light leading-relaxed">
-                      <strong className="font-semibold text-black">
-                        {title}:
-                      </strong>
-                      {desc}
-                    </p>
+                  <div className="cs-sol-card" key={i}>
+                    <span className="cs-sol-idx">{String(i + 1).padStart(2, "0")}</span>
+                    <h3>{title.trim()}</h3>
+                    {rest.length > 0 && <p>{rest.join(":").trim()}</p>}
                   </div>
                 );
               })}
             </div>
-          </section>
-        )}
-
-        {/* Architectural Impact */}
-        {study.architecturalImpact && (
-          <section className="mb-24 md:mb-32">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-8 pb-4 border-b border-black/10">
-              Architectural Impact
-            </h2>
-            <div className="grid md:grid-cols-2 gap-12 border border-black p-8 md:p-12 bg-white">
-              <div>
-                <h3 className="text-sm font-mono tracking-widest uppercase text-gray-500 mb-8">
-                  Objective Impact
-                </h3>
-                <ul className="space-y-6 text-black font-light">
-                  {study.architecturalImpact.objective.map((obj, i) => (
-                    <li key={i} className="flex items-start gap-4">
-                      <ArrowUpRight className="w-5 h-5 shrink-0 text-black/50" />
-                      {obj}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-sm font-mono tracking-widest uppercase text-gray-500 mb-8">
-                  Strategic Impact
-                </h3>
-                <ul className="space-y-6 text-black font-light">
-                  {study.architecturalImpact.strategic.map((strat, i) => (
-                    <li key={i} className="flex items-start gap-4">
-                      <ArrowUpRight className="w-5 h-5 shrink-0 text-black/50" />
-                      {strat}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Tech Stack */}
-        {study.stack && Array.isArray(study.stack) && (
-          <section className="mb-24 md:mb-32">
-            <h2 className="text-xs font-mono uppercase tracking-widest text-gray-400 mb-8 pb-4 border-b border-black/10">
-              Technology Stack
-            </h2>
-            <div className="flex flex-wrap gap-3">
-              {study.stack.map((tech, idx) => (
-                <span
-                  key={idx}
-                  className="px-4 py-2 border border-black/20 text-sm font-mono text-gray-800 bg-gray-50 hover:bg-black hover:text-white transition-colors cursor-default"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </section>
-        )}
-      </main>
-
-      {/* Footer Return */}
-      <footer className="border-t border-black bg-white text-black relative overflow-hidden">
-        <Link
-          href="/case-studies"
-          className="block relative z-10 p-8 md:p-16 lg:p-32 group hover:bg-black hover:text-white transition-colors duration-500"
-        >
-          <h2 className="text-sm font-mono tracking-widest uppercase mb-4 text-gray-500 group-hover:text-gray-400 transition-colors">
-            Return To
-          </h2>
-          <div className="flex items-center justify-between">
-            <h3 className="text-5xl md:text-8xl lg:text-9xl font-bold tracking-tighter group-hover:translate-x-8 transition-transform duration-700">
-              Directory
-            </h3>
-            <ArrowUpRight className="w-16 h-16 md:w-32 md:h-32 opacity-20 group-hover:opacity-100 group-hover:rotate-45 transition-all duration-700" />
           </div>
-        </Link>
-      </footer>
+        </section>
+      )}
+
+      {/* ── CTA ──────────────────────────────────────────────────── */}
+      <section className="join section">
+        <div className="wrap">
+          <div className="join-in">
+            <div>
+              <h2>Need an enterprise<br />platform <em>built right?</em></h2>
+              <p className="lede">We architect scalable backends and high-performance frontends for complex, mission-critical products.</p>
+            </div>
+            <div className="hero-actions">
+              <Link href="/#contact" className="btn btn--solid">Start a conversation</Link>
+              <Link href="/case-studies" className="btn btn--line">All case studies</Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

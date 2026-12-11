@@ -53,32 +53,12 @@ export const servicesData: ServiceData[] = [
     ],
     projects: [
       {
-        title: "AIDO RX",
-        client: "From AIDO",
-        description:
-          "Custom AI agent system designed for doctors workflow automation, smart responses, and workflow optimization using OpenRouter and Ollama models.",
-        image: "/services/ai-automation.png",
-      },
-      {
-        title: "KEYSALE PRO",
-        client: "From RETAILBOX SWEDEN",
-        description:
-          "AI-powered sales assistant that enhances lead qualification, automated follow-ups, and customer interaction using conversational AI models.",
-        image: "/services/ai-automation.png",
-      },
-      {
-        title: "NomadQuest MCP",
+        title: "AI – Redefining Travel Infrastructure with MCP",
         client: "Nomadquest INC",
         description:
-          "A Model Context Protocol (MCP) system built to enable AI-driven tour and journey bookings through chat models, allowing users to search destinations, view tour details, check hotels, and book flights seamlessly via conversational AI.",
-        image: "/services/ai-automation.png",
-      },
-      {
-        title: "KEYSALE CRM",
-        client: "From RETAILBOX SWEDEN",
-        description:
-          "A comprehensive CRM platform for managing suppliers, products, and sales operations, including AI-driven report generation, structured database migration, and real-time sales analytics.",
-        image: "/services/ai-automation.png",
+          "A complete architectural transformation from legacy REST-based services to a modular, AI-native MCP-powered travel platform. Integrates unified Azure API Management and secure, isolated Stripe payment workflows for intelligent, automated trip planning.",
+        image: "/case-studies/ai.png",
+        link: "/case-studies/ai-mcp-travel-architecture",
       },
     ],
   },
@@ -116,17 +96,19 @@ export const servicesData: ServiceData[] = [
     projects: [
       {
         title: "Thinkerslane",
-        client: "From Thinkerslane",
+        client: "Thinkerslane inc.",
         description:
-          "Developed a bookstore platform using CodeIgniter with custom product management, order workflows, and optimized server-side rendering.",
-        image: "/services/website-development.png",
+          "Reimagining digital education through structured coaching. A scalable, high-performance platform empowering educators to deliver personalized learning paths and track student progress in real-time.",
+        image: "/case-studies/ss.png",
+        link: "/case-studies/thinkerslane",
       },
       {
-        title: "Keysale",
-        client: "From RETAILBOX SWEDEN",
+        title: "Architecting a Scalable Backend & Frontend for an Enterprise Supply Chain Academy LMS",
+        client: "Enterprise Supply Chain Academy",
         description:
-          "Built a scalable retail platform using Angular and Yii framework, implementing secure APIs and dynamic product management systems.",
-        image: "/services/backend-eng.png",
+          "Delivered a mission-critical learning management system with a scalable Node.js backend and high-performance Next.js frontend, enabling dynamic course creation, resilient multi-channel notifications, and high-concurrency exam processing.",
+        image: "/case-studies/scoa-bro.png",
+        link: "/case-studies/flipkart-academy-scoa",
       },
     ],
   },
@@ -163,46 +145,20 @@ export const servicesData: ServiceData[] = [
     ],
     projects: [
       {
-        title: "AIDO Mobile",
-        client: "AI Automation Platform",
+        title: "Keysale Pro Mobile App",
+        client: "RetailBox Sweden AB",
         description:
-          "Developed a Flutter-based AI agent application featuring real-time conversational workflows, structured API communication, and secure authentication systems.",
-        image: "/services/mobile-app.png",
+          "A complete offline-first mobile application for field sales and retail execution teams, enabling complex store visits and order creation seamlessly with or without internet connectivity.",
+        image: "/case-studies/ks.png",
+        link: "/case-studies/keysale-pro",
       },
       {
-        title: "Thinkerslane App",
-        client: "Book Store Platform",
+        title: "Suprokash",
+        client: "Suprokash Bookstore",
         description:
-          "Built a React Native bookstore application integrated with structured commerce APIs for product browsing, cart management, and secure checkout.",
-        image: "/services/mobile-app.png",
-      },
-      {
-        title: "Keysale App",
-        client: "Retailbox Sweden",
-        description:
-          "Developed a React Native retail application connected to backend inventory and order APIs with real-time product synchronization.",
-        image: "/services/mobile-app.png",
-      },
-      {
-        title: "Keysale INC",
-        client: "Retail Platform",
-        description:
-          "Engineered an Ionic-based commerce application with secure payment workflows and scalable backend API integration.",
-        image: "/services/mobile-app.png",
-      },
-      {
-        title: "QuickKart",
-        client: "Retail Platform",
-        description:
-          "Engineered a React Native real-time cart and checkout system connected to scalable backend services.",
-        image: "/services/mobile-app.png",
-      },
-      {
-        title: "Ghola SKUS",
-        client: "Inventory Management",
-        description:
-          "Built a React Native SKU and product management mobile interface powered by structured backend API architecture.",
-        image: "/services/mobile-app.png",
+          "A comprehensive retail bookstore billing ecosystem integrating real-time inventory management, secure digital payment processing, and advanced reporting analytics.",
+        image: "/case-studies/sda.png",
+        link: "/case-studies/suprokash",
       },
     ],
   },
@@ -239,18 +195,20 @@ export const servicesData: ServiceData[] = [
     ],
     projects: [
       {
-        title: "E-commerce API Engine",
-        client: "Retail Platform",
+        title: "Architecting a Scalable Backend & Frontend for an Enterprise Supply Chain Academy LMS",
+        client: "Enterprise Supply Chain Academy",
         description:
-          "Built a modular API backend handling product management, orders, payments, and real-time status updates.",
-        image: "/services/backend-eng.png",
+          "Engineered a RESTful API on a layered Controller→Service→Repository→Model architecture using Node.js, Express 5, PostgreSQL 16+, Redis, and BullMQ to power a high-concurrency enterprise LMS.",
+        image: "/case-studies/scoa-bro.png",
+        link: "/case-studies/flipkart-academy-scoa",
       },
       {
-        title: "AI Application Backend",
-        client: "AI Product Suite",
+        title: "Fast Video Upload System",
+        client: "Social Media Platform",
         description:
-          "Developed secure API layers integrating LLM services, user authentication, usage tracking, and workflow automation.",
-        image: "/services/backend-eng.png",
+          "High-performance video processing pipeline using AWS Presigned URLs and asynchronous FFmpeg compression, eliminating backend bottlenecks for 2GB+ file uploads.",
+        image: "/case-studies/vus.png",
+        link: "/case-studies/video-upload-optimization",
       },
     ],
   },
@@ -284,18 +242,12 @@ export const servicesData: ServiceData[] = [
     ],
     projects: [
       {
-        title: "Enterprise Cloud Migration",
-        client: "Financial Institution",
+        title: "Fast Video Upload System",
+        client: "Social Media Platform",
         description:
-          "Led a zero-downtime migration of a massive legacy monolith into a containerized Kubernetes AWS architecture.",
-        image: "/services/cloud-eng.png",
-      },
-      {
-        title: "DevOps Pipeline Automation",
-        client: "Dev Studio",
-        description:
-          "Implemented strict Infrastructure as Code rules combining Terraform with GitHub Actions for fully automated deployments.",
-        image: "/services/backend-eng.png",
+          "Transitioned from server-side processing to AWS S3 Presigned URLs and asynchronous FFmpeg compression, achieving direct-to-cloud uploads with 90% reduction in server load for 2GB+ files.",
+        image: "/case-studies/vus.png",
+        link: "/case-studies/video-upload-optimization",
       },
     ],
   },
@@ -332,11 +284,12 @@ export const servicesData: ServiceData[] = [
     ],
     projects: [
       {
-        title: "Keysale",
-        client: "From RETAILBOX SWEDEN",
+        title: "Suprokash",
+        client: "Suprokash Bookstore",
         description:
-          "Built a scalable retail platform using Angular and Yii with custom cart logic, secure payments, and dynamic product management APIs.",
-        image: "/services/e-commerce.png",
+          "A comprehensive retail bookstore billing ecosystem with real-time inventory management, secure digital payment processing, and advanced reporting analytics to reduce manual errors and boost operational efficiency.",
+        image: "/case-studies/sda.png",
+        link: "/case-studies/suprokash",
       },
     ],
   },
@@ -371,25 +324,20 @@ export const servicesData: ServiceData[] = [
     ],
     projects: [
       {
-        title: "Keysale Retail Dashboard",
-        client: "From RETAILBOX SWEDEN",
-        description:
-          "Designed and implemented a structured retail management interface integrated with secure backend APIs and dynamic product controls.",
-        image: "/services/ux-ui.png",
-      },
-      {
-        title: "AIDO",
-        client: "From AIDO",
-        description:
-          "Designed a clean conversational interface for AI agents, focusing on clarity, workflow visibility, and seamless backend API integration.",
-        image: "/services/ux-ui.png",
-      },
-      {
         title: "Thinkerslane",
-        client: "From Thinkerslane",
+        client: "Thinkerslane inc.",
         description:
-          "Created a streamlined bookstore interface with optimized product discovery, checkout flow, and structured admin management panels.",
-        image: "/services/ux-ui.png",
+          "Reimagining digital education through a clean, structured coaching interface. Personalized learning paths, real-time student progress tracking, and seamless multimedia integration.",
+        image: "/case-studies/ss.png",
+        link: "/case-studies/thinkerslane",
+      },
+      {
+        title: "Architecting a Scalable Backend & Frontend for an Enterprise Supply Chain Academy LMS",
+        client: "Enterprise Supply Chain Academy",
+        description:
+          "High-performance Next.js frontend with an interactive learner dashboard, drag-and-drop assessment builder, and admin portal managing thousands of records via TanStack React Table.",
+        image: "/case-studies/scoa-bro.png",
+        link: "/case-studies/flipkart-academy-scoa",
       },
     ],
   },

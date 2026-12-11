@@ -51,7 +51,13 @@ export const EDGE_STANDARDS = {
 export const EDGE_CTA = {
   titleBefore: "The difference ",
   titleAccent: "we bring.",
-  lede: "Many teams rely entirely on manual processes or depend excessively on automation. We operate in the space between: disciplined architecture, enhanced by intelligence.",
+  lede: "Many teams either rely entirely on manual processes or depend excessively on automation. We operate differently.",
+  manifesto: [
+    "We engineer first.",
+    "We enhance intelligently.",
+    "We validate rigorously.",
+    "We deliver responsibly.",
+  ],
   primaryCta: "Start a project",
   secondaryCta: "See how we work",
 };

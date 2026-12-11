@@ -1,9 +1,10 @@
-import CTAAbout from "@/components/about-components/CTAAbout";
-import HeroAbout from "@/components/about-components/HeroAbout";
-import MissionAbout from "@/components/about-components/MissionAbout";
-import StatsAbout from "@/components/about-components/StatsAbout";
-import OurJourney from "@/components/about-components/OurJourney";
 import { Metadata } from "next";
+import AboutHero from "@/components/redesign/about-us/AboutHero";
+import AboutStats from "@/components/redesign/about-us/AboutStats";
+import AboutMission from "@/components/redesign/about-us/AboutMission";
+import AboutJourney from "@/components/redesign/about-us/AboutJourney";
+import AboutPhilosophy from "@/components/redesign/about-us/AboutPhilosophy";
+import AboutCta from "@/components/redesign/about-us/AboutCta";
 
 export const metadata: Metadata = {
   title: "About Us | Mission, Engineering Philosophy & Growth Story",
@@ -50,16 +51,22 @@ const jsonLd = {
 
 export default function AboutPage() {
   return (
-    <main className="bg-white mt-12 sm:mt-14 md:mt-15">
+    <div className="rd">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HeroAbout />
-      <StatsAbout />
-      <MissionAbout />
-      <OurJourney />
-      <CTAAbout />
-    </main>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <main id="main">
+        <AboutHero />
+        <AboutStats />
+        <AboutMission />
+        <AboutJourney />
+        <AboutPhilosophy />
+        <AboutCta />
+      </main>
+    </div>
   );
 }

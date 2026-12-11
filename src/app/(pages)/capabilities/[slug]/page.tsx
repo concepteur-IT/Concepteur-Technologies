@@ -192,7 +192,11 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
                       <span className="lab">{proj.client}</span>
                       <h3>{proj.title}</h3>
                       <p>{proj.description}</p>
-                      <span className="more">View case study</span>
+                      {proj.link ? (
+                        <Link className="more" href={proj.link}>View case study</Link>
+                      ) : (
+                        <span className="more">View case study</span>
+                      )}
                     </div>
                   </div>
                 ))}
